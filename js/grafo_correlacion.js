@@ -1,4 +1,4 @@
-/* Grafo de correlación (grafo_correlacion.html) — TG15 Grupo D, Tema 11. Lee data_real/16_grafo_correlacion.json.
+/* Grafo de correlación (grafo_correlacion.html) — TG15, Tema 11. Lee data_real/16_grafo_correlacion.json.
    Red de activos con aristas rho >= umbral, centralidades y comparación con mil redes aleatorias de la misma densidad. */
 (function (global) {
   "use strict";

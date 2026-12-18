@@ -1,4 +1,4 @@
-/* Clustering de carteras (clustering_carteras.html) — TG15 Grupo D, Misión 4 (Guía 5 del Lab 14).
+/* Clustering de carteras (clustering_carteras.html) — TG15, Misión 4 (Guía 5 del Lab 14).
    Lee data_real/13_clustering_carteras.json (carteras del sistema y quinta cartera del grupo, con sus métricas calculadas
    en Python) y data_real/04_matriz_correlacion_covarianza.json; recalcula en el navegador con js/lib/clustering_core.js
    (núcleo del profesor, CC BY 4.0), así que la persona puede editar los pesos, cambiar el corte, comparar las carteras y

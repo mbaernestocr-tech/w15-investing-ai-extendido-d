@@ -5,7 +5,7 @@
   "tg15.no": {"es": "No", "en": "No"},
   "tg15.supera_referencia": {"es": "¿Supera la referencia?", "en": "Beats the baseline?"},
   "tg15.n_de_m": {"es": "{n} de {m}", "en": "{n} of {m}"},
-  "tg15.estrella_grupo": {"es": "★ y negrita: activo del Grupo D.", "en": "★ and bold: Group D asset."},
+  "tg15.estrella_grupo": {"es": "★ y negrita: activo del sistema.", "en": "★ and bold: Group D asset."},
 
   "noticias.kpi_fecha": {"es": "Recolección", "en": "Collected on"},
   "noticias.kpi_crudos": {"es": "Documentos crudos", "en": "Raw documents"},
@@ -224,7 +224,7 @@
   "interpretabilidad.col_tasa_base": {"es": "¿Supera la tasa base?", "en": "Beats the base rate?"},
   "interpretabilidad.col_azar": {"es": "¿AUC sobre el azar?", "en": "AUC above chance?"},
 
-  "recomendaciones.regla_texto": {"es": "Texto (archivo {archivo}, solo activos del Grupo D en modo real): SUBE si la probabilidad encogida de los titulares supera la mediana {mediana}; si no, BAJA.", "en": "Text (file {archivo}, Group D assets only, real mode): SUBE if the shrunk headline probability is above the {mediana} median; otherwise BAJA."},
+  "recomendaciones.regla_texto": {"es": "Texto (archivo {archivo}, solo activos del sistema en modo real): SUBE si la probabilidad encogida de los titulares supera la mediana {mediana}; si no, BAJA.", "en": "Text (file {archivo}, Group D assets only, real mode): SUBE if the shrunk headline probability is above the {mediana} median; otherwise BAJA."},
   "recomendaciones.regla_cuatro": {"es": "Con cuatro señales: SUBE con tres o cuatro a favor, BAJA con cero o una, y en empate de dos contra dos decide la de los clasificadores (fuerza baja).", "en": "With four signals: SUBE with three or four in favor, BAJA with zero or one, and in a two-two tie the classifiers decide (low strength)."},
   "recomendaciones.nombre_texto": {"es": "Texto", "en": "Text"},
   "recomendaciones.senal_texto": {"es": "probabilidad de los titulares {prob} frente a la mediana {mediana} ({docs} documentos).", "en": "headline probability {prob} versus the {mediana} median ({docs} documents)."},

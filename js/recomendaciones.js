@@ -4,7 +4,7 @@
      1) consenso de los clasificadores (05): más votos SUBE que BAJA (empate: probabilidad media ≥ EIA.K.UMBRAL_SENAL);
      2) regresión a 30 sesiones (06): la mediana del ensamble frente al último precio;
      3) tendencia del último mes (10): variación de 1 mes mayor que cero.
-   TG15 Grupo D (Misión 3A): en modo real, los activos del grupo suman una cuarta señal, la de texto (12): SUBE si la
+   TG15 (Misión 3A): en modo real, los activos del grupo suman una cuarta señal, la de texto (12): SUBE si la
    probabilidad encogida (K principal) supera la mediana 0,5. Con cuatro señales: SUBE con 3 o 4, BAJA con 0 o 1, y con
    2 a 2 decide la de los clasificadores. Si falta el archivo 12 o el activo no tiene señal de texto, rige la regla de tres.
    Fuerza: alta si coinciden las tres y la banda p10–p90 no incluye el precio actual; media si coinciden tres con la
@@ -54,7 +54,7 @@
   function recomendar(lista) {
     const s = lista.filter(Boolean), sube = s.filter(x => x.dir === "SUBE").length, baja = s.length - sube;
     const clasif = s.find(x => x.id === "clasificadores");
-    // Cuatro señales y empate 2 a 2: decide la de los clasificadores (Misión 3A del Grupo D)
+    // Cuatro señales y empate 2 a 2: decide la de los clasificadores (Misión 3A del sistema)
     const desempate = s.length === 4 && sube === baja && clasif ? clasif.dir : null;
     if (s.length < 2 || (sube === baja && !desempate)) return { direccion: null, fuerza: null, aFavor: [], enContra: [], disponibles: s.length };
     const direccion = desempate || (sube > baja ? "SUBE" : "BAJA");
@@ -223,7 +223,7 @@ ${mv.sinRecomendacion ? `<p class="mut">${esc(t("recomendaciones.sin_recomendaci
     async cargar() {
       // 10 es imprescindible; 05 y 06 pueden faltar en una publicación real parcial (entonces quedan menos señales)
       const opcional = n => EIA.datos(ARCHIVOS[n]).catch(() => null);
-      // 12 (señal de texto del Grupo D) solo existe en los datos reales; en modo profesor se usa la regla de tres
+      // 12 (señal de texto del sistema) solo existe en los datos reales; en modo profesor se usa la regla de tres
       const texto = EIA.modo() === "real" ? EIA.datos(ARCHIVO_TEXTO, { modo: "real" }).catch(() => null) : Promise.resolve(null);
       const [c10, c05, c06, meta, c12] = await EIA.todos([EIA.universo(), opcional("c05"), opcional("c06"), EIA.meta(), texto]);
       // h: horizonte de la regresión en sesiones, leído de 06 (fechas_pronostico), nunca escrito a mano

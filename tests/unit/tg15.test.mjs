@@ -1,4 +1,4 @@
-// TG15 Grupo D: regla de cuatro señales, utilidades de las páginas nuevas y el núcleo de clustering de carteras de JS
+// TG15: regla de cuatro señales, utilidades de las páginas nuevas y el núcleo de clustering de carteras de JS
 // contra las cifras de Python (pipeline/tg15/clustering_carteras.py). Las pruebas que dependen de data_real se saltan si
 // el pipeline aún no publicó esos archivos.
 import test from "node:test";

@@ -6,7 +6,7 @@ Para cinco conceptos centrales se comparan:
 - la **imagen del sistema**: cómo lo muestra la interfaz, con evidencia verificable (página, elemento y prueba automática);
 - el **modelo mental**: lo que entienden las personas usuarias.
 
-> **Modelo mental: sin evidencia.** El Equipo A **no hizo pruebas con personas** en la Semana 14 (decisión de Josué del
+> **Modelo mental: sin evidencia.** El el sistema **no hizo pruebas con personas** en la Semana 14 (decisión de Josué del
 > 29-nov-2026, D-27; ver [`docs/pruebas-personas.md`](../pruebas-personas.md)). La Spec exige al menos tres personas reales
 > con consentimiento para llenar esa columna. Por eso se declara «sin evidencia» y no se inventa: lo que figura en ella
 > son **riesgos a comprobar**, no hallazgos.

@@ -1,4 +1,4 @@
-/* Noticias y calidad (noticias.html) — TG15 Grupo D, Misión 1. Lee data_real/11_noticias_calidad.json.
+/* Noticias y calidad (noticias.html) — TG15, Misión 1. Lee data_real/11_noticias_calidad.json.
    Muestra la calidad por activo (con «baja confianza» en palabra), las fuentes (también las que fallaron), la
    comparación de las dos reglas de deduplicación y el robots.txt de las fuentes nuevas. Ninguna cifra va escrita aquí. */
 (function (global) {

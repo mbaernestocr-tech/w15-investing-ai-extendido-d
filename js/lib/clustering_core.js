@@ -1,5 +1,5 @@
 /* Núcleo de clustering de carteras — copiado del repo mineria-textos-bursatil-dm-lab14 (docs/js/clustering_core.js),
-   E. Cancho-Rodríguez, CC BY 4.0. Sin cambios en el cálculo; lo usa clustering_carteras.html (TG15 Grupo D, Misión 4). */
+   E. Cancho-Rodríguez, CC BY 4.0. Sin cambios en el cálculo; lo usa clustering_carteras.html (TG15, Misión 4). */
 /* Núcleo de clustering de carteras (JavaScript puro, sin dependencias).
    Mismo método que la Guía 5 (Python/SciPy): distancia sqrt(0,5(1-rho)), enlace promedio, corte por distancia,
    ENC, peso del mayor grupo, razón de diversificación, correlación media ponderada, cofenética y silueta.

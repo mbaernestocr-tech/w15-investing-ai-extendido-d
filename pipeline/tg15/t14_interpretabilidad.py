@@ -1,4 +1,4 @@
-"""TG15 Grupo D · Tema 14: interpretabilidad y semáforo de monitoreo (y comparación del Tema 13 con la tasa base).
+"""TG15 · Tema 14: interpretabilidad y semáforo de monitoreo (y comparación del Tema 13 con la tasa base).
 
 1) Se entrena un bosque aleatorio SUBE/BAJA a 30 sesiones con las MISMAS variables y la MISMA partición temporal del
    sistema (pipeline/variables.py: entrenamiento, embargo de 30 sesiones y prueba de 252 sesiones).

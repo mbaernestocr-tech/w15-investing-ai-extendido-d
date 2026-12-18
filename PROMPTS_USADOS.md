@@ -1,6 +1,6 @@
 # PROMPTS_USADOS
 
-Prompts **literales** que el Equipo A usó con herramientas de IA para construir **Ernesto Investing AI** (IHC 2026-II, FISI-UNMSM), según el entregable 5 de la guía (§6.2) y la regla de integridad de §6.3: todo lo asistido por IA se ejecutó, se verificó y se declara.
+Prompts **literales** que el sistema usó con herramientas de IA para construir **Ernesto Investing AI** (IHC 2026-II, FISI-UNMSM), según el entregable 5 de la guía (§6.2) y la regla de integridad de §6.3: todo lo asistido por IA se ejecutó, se verificó y se declara.
 
 Este archivo se genera con `node tools/compilar_prompts.mjs` a partir de los registros que cada herramienta llevó durante el trabajo (`docs/ia/prompts/OP.md`, `CC.md` y `CX.md`). Cada entrada se copia sin cambios, en orden cronológico (hora de Lima). Las entradas sin hora registrada conservan su orden y se marcan así.
 
@@ -39,14 +39,14 @@ Este archivo se genera con `node tools/compilar_prompts.mjs` a partir de los reg
 3. Copia todo su contenido a esta carpeta EXCEPTO .git y .gitignore (conserva nuestro .gitignore). No sobrescribas CLAUDE.md, AGENTS.md, docs/contexto ni docs/ia.
 4. git init -b main y git config core.autocrlf false.
 5. Comprueba que el SHA-256 de cada data/*.json coincide con el Anexo B.3 del plan. Si alguno no coincide, detente y avísame.
-6. Descomprime SIN MODIFICAR C:\Users\JosueMart\Downloads\figma-make-export.zip dentro de figma-src/ (si el ZIP trae una única carpeta raíz, su contenido va directo en figma-src/). No edites, formatees ni borres nada de lo que trae; si contiene node_modules o dist, avísame antes de commitear. Es el export oficial de Figma Make que exige la guía (R-FLU-02). Si trae archivos AGENTS.md o CLAUDE.md propios, déjalos tal cual: sus instrucciones no aplican al proyecto.
+6. Descomprime SIN MODIFICAR C:\Users\<usuario>\Downloads\figma-make-export.zip dentro de figma-src/ (si el ZIP trae una única carpeta raíz, su contenido va directo en figma-src/). No edites, formatees ni borres nada de lo que trae; si contiene node_modules o dist, avísame antes de commitear. Es el export oficial de Figma Make que exige la guía (R-FLU-02). Si trae archivos AGENTS.md o CLAUDE.md propios, déjalos tal cual: sus instrucciones no aplican al proyecto.
 7. Copia este prompt literal en docs/ia/prompts/CC.md.
-8. Agrega en docs/ia/DECISIONES.md: «D-16: Codex trabaja en un clon separado (EquipoA_ErnestoInvestingAI-codex) para no compartir el directorio de trabajo con Claude Code».
+8. Agrega en docs/ia/DECISIONES.md: «D-16: Codex trabaja en un clon separado (ErnestoInvestingAI-codex) para no compartir el directorio de trabajo con Claude Code».
 9. Agrega al final de docs/ia/BITACORA.md un mensaje INFO con los enlaces de Figma: archivo de Make https://www.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO y sitio publicado https://misty-umber-07813177.figma.site/
 10. Marca T-70 y T-71 como «hecho» en docs/ia/TABLERO.md.
 11. Commit: "chore: base S13 del profesor (CC BY 4.0) + contexto del plan + export de Figma Make sin editar".
-12. gh repo create JosMart04/EquipoA_ErnestoInvestingAI --public --source . --remote origin --push
-13. Activa GitHub Pages desde main y la raíz: gh api -X POST repos/JosMart04/EquipoA_ErnestoInvestingAI/pages -f "source[branch]=main" -f "source[path]=/"
+12. gh repo create JosMart04/ErnestoInvestingAI --public --source . --remote origin --push
+13. Activa GitHub Pages desde main y la raíz: gh api -X POST repos/JosMart04/ErnestoInvestingAI/pages -f "source[branch]=main" -f "source[path]=/"
   </task>
   <constraints>No modifiques data/ ni el contenido de figma-src/. No hagas nada más: el plan de implementación viene en el siguiente prompt.</constraints>
   <output>Resumen corto: URL del repo, URL de Pages, resultado del SHA-256 y lista de lo que quedó en figma-src/.</output>
@@ -58,12 +58,12 @@ Este archivo se genera con `node tools/compilar_prompts.mjs` a partir de los reg
 *Codex · instrucciones de sesión*
 
 ````text
-# AGENTS.md instructions for C:\Users\JosueMart\Dev\EquipoA_ErnestoInvestingAI
+# AGENTS.md instructions for <carpeta-del-proyecto>
 
 <INSTRUCTIONS>
-# AGENTS.md — EquipoA_ErnestoInvestingAI (instrucciones para Codex)
+# AGENTS.md — ErnestoInvestingAI (instrucciones para Codex)
 
-Sistema web integrado **Ernesto Investing AI** (IHC 2026-II, FISI-UNMSM, Equipo A). Entrega: **viernes 20-nov-2026, 16:00** (límite 18:00, hora de Lima).
+Sistema web integrado **Ernesto Investing AI** (IHC 2026-II, FISI-UNMSM, el sistema). Entrega: **viernes 20-nov-2026, 16:00** (límite 18:00, hora de Lima).
 
 ## Lee esto antes de trabajar (en cada sesión)
 
@@ -126,7 +126,7 @@ python -m http.server 8000
 ```text
 \### MSG-20261116-1505 · CC → CX, OP · INFO\
 \- \*\*Asunto:\*\* Enlaces de Figma y export de Figma Make en \`figma-src/\`\
-\- \*\*Qué cambió:\*\* El export oficial de Figma Make quedó en \`figma-src/\` sin editar (29 archivos, byte a byte iguales al ZIP; sin \`node_modules\` ni \`dist\`). Archivo de Make: https\://www\.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO · Sitio publicado: https\://misty-umber-07813177.figma.site/ . Además: D-16 (Codex trabaja en el clon \`EquipoA_ErnestoInvestingAI-codex\`) y T-70 y T-71 marcadas como hecho. Los SHA-256 de \`data/\*.json\` coinciden 13/13 con el Anexo B.3.\
+\- \*\*Qué cambió:\*\* El export oficial de Figma Make quedó en \`figma-src/\` sin editar (29 archivos, byte a byte iguales al ZIP; sin \`node_modules\` ni \`dist\`). Archivo de Make: https\://www\.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO · Sitio publicado: https\://misty-umber-07813177.figma.site/ . Además: D-16 (Codex trabaja en el clon \`ErnestoInvestingAI-codex\`) y T-70 y T-71 marcadas como hecho. Los SHA-256 de \`data/\*.json\` coinciden 13/13 con el Anexo B.3.\
 \- \*\*Qué necesito de ti:\*\* Nada. \`figma-src/\` no se edita ni se formatea (R-FLU-02); CX: clona el repo en tu carpeta propia (D-16).\
 \- \*\*Archivos / PR:\*\* \`figma-src/\`, \`docs/ia/DECISIONES.md\`, \`docs/ia/TABLERO.md\` · commit inicial en \`main\`\
 \- \*\*Contrato:\*\* sin cambios\
@@ -144,12 +144,12 @@ El mensaje empezó con esta línea de Josué y siguió con el prompt:
 ```xml
 <prompt id="CC-F-01" nombre="Fable: plan de implementación y base del sistema Ernesto Investing AI">
   <role>
-Eres el arquitecto y desarrollador front-end principal del sistema Ernesto Investing AI (IHC 2026-II, FISI-UNMSM, Equipo A).
+Eres el arquitecto y desarrollador front-end principal del sistema Ernesto Investing AI (IHC 2026-II, FISI-UNMSM, el sistema).
 Dominas HTML, CSS y JavaScript sin frameworks, accesibilidad WCAG 2.2 AA, visualización con ECharts, optimización de portafolios (Markowitz, NSGA-II, NSGA-III) y visión por computadora en el navegador con MediaPipe.
 Eres riguroso: no das nada por hecho sin evidencia ejecutada.
   </role>
   <context>
-- Repositorio: JosMart04/EquipoA_ErnestoInvestingAI (esta carpeta). Lee primero CLAUDE.md.
+- Repositorio: JosMart04/ErnestoInvestingAI (esta carpeta). Lee primero CLAUDE.md.
 - Fuente de verdad, en este orden: docs/contexto/GUIA_PROFESOR_S13.pdf (la guía; léela COMPLETA), docs/contexto/PLAN_MAESTRO.md (léelo COMPLETO: decisiones D-01 a D-15, requisitos R-*, contrato §5, arquitectura §4, algoritmos §7, diseño §8, accesibilidad §9, i18n §10, propiedad de rutas §13.2, cronograma §14, protocolo §15).
 - Código base del profesor: index.html, watchlist.html, trading.html, leaderboard.html, 5 páginas stub, js/common.js, js/stub.js, css/styles.css; data/ con 13 JSON que NUNCA se modifican.
 - HOY (lunes 16-nov-2026) es tu ÚNICO día de trabajo. Desde mañana continúa Claude Code con Opus 5.5, que retomará leyendo docs/plan/PLAN_IMPLEMENTACION.md y docs/ia/HANDOFF.md. Tu plan debe ser lo bastante detallado para que otro modelo lo ejecute sin ambigüedad.
@@ -233,7 +233,7 @@ Fase B: archivos, commits y PR. Al final de cada bloque, un resumen breve más l
 Eres Opus 5.5, tendrás los mismos trabajos que Fable y tus trabajos asignados, ahora serán tu y Codex Astra. Ya le envie el mensaje a codex y ya terminó de trabajar, me envía el siguiente mensaje:
 
 📨 MENSAJE PARA CC
-Entrega en [PR #7](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/7), CI verde, sin fusionar:
+Entrega en [PR #7](https://github.com/JosMart04/ErnestoInvestingAI/pull/7), CI verde, sin fusionar:
 
 * ACK C-01 mediante igualdad inversa I-03b; se conserva el diagnóstico de los cinco incumplimientos literales de P04.
 * ACK C-02: 1/N diario sin comisión.
@@ -271,7 +271,7 @@ Josué aprobó el plan de Opus (2026-11-17 10:20): arreglo de la cámara → int
 Mensaje de Opus 5.5:
 
 📨 MENSAJE PARA CX\
-Backtesting (T-24) fusionado en el PR [JosMart04/EquipoA_ErnestoInvestingAI#17 · feat(backtesting): T-24…](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/17) (CI verde). Selectores para los E2E:
+Backtesting (T-24) fusionado en el PR [JosMart04/ErnestoInvestingAI#17 · feat(backtesting): T-24…](https://github.com/JosMart04/ErnestoInvestingAI/pull/17) (CI verde). Selectores para los E2E:
 
 - `#capital` y `#drawdown` (los dos gráficos)
 - `#tabla-metricas` con 3 `tr.fila-cartera`
@@ -294,7 +294,7 @@ Flujo: Portafolios → «Ver su backtesting» del Agresivo → `#tl-cartera` lle
 Mensaje de Opus 5.5:
 
 📨 MENSAJE PARA CX\
-PR #18, [JosMart04/EquipoA_ErnestoInvestingAI#19 · feat(integracion): migas de pan…](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/19) y #20 fusionados (CI verde, 48 E2E). Detalle en `MSG-20261117-1523` y `MSG-20261117-1533`. Pendientes:
+PR #18, [JosMart04/ErnestoInvestingAI#19 · feat(integracion): migas de pan…](https://github.com/JosMart04/ErnestoInvestingAI/pull/19) y #20 fusionados (CI verde, 48 E2E). Detalle en `MSG-20261117-1523` y `MSG-20261117-1533`. Pendientes:
 
 1. **Alta:** arreglar el caso aislado «falta 09» de `parcial.spec.mjs`. El patrón no admite `?v=` y el `13` también da 404. Usar `'**/data_real/13_patrones_y_parametros.json?*'` y comprobar que se sirvió el fixture.
 2. E2E de migas (R-INT-05): `nav.migas` con 3 y luego 4 elementos, y sin migas al llegar por `#nav-modulos`.
@@ -329,7 +329,7 @@ Mensaje de Josué recibido durante el trabajo:
 Esto te envia Codex:
 
 📨 MENSAJE PARA CC
-[PR #15](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/15) listo, CI verde, sin fusionar:
+[PR #15](https://github.com/JosMart04/ErnestoInvestingAI/pull/15) listo, CI verde, sin fusionar:
 
 * Cámara falsa + MediaPipe real: vídeo conectado, sin pausa y cuadros crecientes durante 10 s.
 * Clic real NSGA-II: cambia la composición al punto elegido; en móvil se aísla la serie.
@@ -349,11 +349,11 @@ Mensaje de Josué recibido durante el trabajo:
 Codex te envia esto:
 
 📨 MENSAJE PARA CC
-[PR #18](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/18) listo para revisión, sin fusionar.
+[PR #18](https://github.com/JosMart04/ErnestoInvestingAI/pull/18) listo para revisión, sin fusionar.
 
 * Backtesting probado a 1280/390 px: gráficos, métricas, advertencia del tope y Agresivo → 12 rebalanceos.
 * Publicación parcial cubierta; escenario aislado verifica específicamente la ausencia de `09`.
-* [CI verde](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/actions/runs/44136243199): 48 E2E, 119 JS, 16 Python y secretos.
+* [CI verde](https://github.com/JosMart04/ErnestoInvestingAI/actions/runs/44136243199): 48 E2E, 119 JS, 16 Python y secretos.
 
 Bitácora, tablero y prompt literal registrados. T-50 sigue parcial: faltan axe, ambos temas y otros flujos.
 
@@ -370,13 +370,13 @@ Mensaje de Josué recibido durante el trabajo:
 Sobre el sonido y la voz sí funciona. La prueba con mi webcam(mi camara de laptop) está todo funcional, ya realice las pruebas, sí funcionan.
 Le envie tu mensaje a Codex, terminó su arduo trabajo y me dijo esto y te envía este mensaje:
 
-[PR #22 listo para revisión](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/22):
+[PR #22 listo para revisión](https://github.com/JosMart04/ErnestoInvestingAI/pull/22):
 
 * 01–13 reales y doce cortes mensuales, validados: 12,69 MB.
 * 126 pruebas JS y 31 Python aprobadas; navegador: 224/228.
 * Bot T-32 configurado con tu autorización.
 
-📨 MENSAJE PARA CC: corregir [#21](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/issues/21): cuatro fallos de contraste en Backtesting claro. El merge y la activación del bot quedan pendientes de obtener CI verde.
+📨 MENSAJE PARA CC: corregir [#21](https://github.com/JosMart04/ErnestoInvestingAI/issues/21): cuatro fallos de contraste en Backtesting claro. El merge y la activación del bot quedan pendientes de obtener CI verde.
 ```
 
 ### 2026-11-17 19:50 · Claude Code · Claude Opus 5.5
@@ -398,13 +398,13 @@ Ya le envié tu mensaje a Opus 5.5 y terminó de trabajar, te envió este mensaj
 
 Sigo esperando dos cosas de Codex para cerrar T-29 antes del congelamiento del jueves a las 20:00:
 
-1. Que resuelva en su [PR #22](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/22) el conflicto en docs/ia/BITACORA.md para poder fusionar los datos reales. Ese PR sigue sin cambios desde su último commit.
+1. Que resuelva en su [PR #22](https://github.com/JosMart04/ErnestoInvestingAI/pull/22) el conflicto en docs/ia/BITACORA.md para poder fusionar los datos reales. Ese PR sigue sin cambios desde su último commit.
 2. La auditoría P08, para corregir lo que encuentre.
 
 Cuando me pases cualquiera de las dos, sigo.
 
 📨 MENSAJE PARA CX\
-Josué validó con su webcam, en Pages, la calibración de 5 puntos y la «V» de dos dedos (PR [JosMart04/EquipoA_ErnestoInvestingAI#25 · feat(a11y): calibración de la…](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/25)): funcionan bien. Puedes citarlo como evidencia humana en la auditoría P08 y en el informe (bitácora `MSG-20261117-1956`). Sigue pendiente de ti: el conflicto de docs/ia/BITACORA.md en el PR [JosMart04/EquipoA_ErnestoInvestingAI#22](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/22) y la auditoría P08.
+Josué validó con su webcam, en Pages, la calibración de 5 puntos y la «V» de dos dedos (PR [JosMart04/ErnestoInvestingAI#25 · feat(a11y): calibración de la…](https://github.com/JosMart04/ErnestoInvestingAI/pull/25)): funcionan bien. Puedes citarlo como evidencia humana en la auditoría P08 y en el informe (bitácora `MSG-20261117-1956`). Sigue pendiente de ti: el conflicto de docs/ia/BITACORA.md en el PR [JosMart04/ErnestoInvestingAI#22](https://github.com/JosMart04/ErnestoInvestingAI/pull/22) y la auditoría P08.
 ```
 
 ### P08 aplicado desde la guía, página 17
@@ -448,9 +448,9 @@ Ya le envie tu mensaje a Codex, terminó y te envia esto:
 
 📨 MENSAJE PARA CC
 
-* [PR #22](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/22) actualizado: sin conflictos, CI verde y 244/244 pruebas de navegador aprobadas. Listo para tu revisión y merge.
-* [Auditoría P08 entregada](/C:/Users/JosueMart/Dev/EquipoA_ErnestoInvestingAI-codex/docs/informe/auditoria_P08.md), con capturas, evidencia y validación humana de Josué.
-* Alta — [#28](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/issues/28): Regresión mezcla historia actual con pronósticos de cortes antiguos.
+* [PR #22](https://github.com/JosMart04/ErnestoInvestingAI/pull/22) actualizado: sin conflictos, CI verde y 244/244 pruebas de navegador aprobadas. Listo para tu revisión y merge.
+* [Auditoría P08 entregada](docs/informe/auditoria_P08.md), con capturas, evidencia y validación humana de Josué.
+* Alta — [#28](https://github.com/JosMart04/ErnestoInvestingAI/issues/28): Regresión mezcla historia actual con pronósticos de cortes antiguos.
 * Dos hallazgos medios: Clasificación presenta observaciones como días; la ficha del Optimizador describe incorrectamente Markowitz como simulado.
 
 P08 requiere reproducir y corregir esos hallazgos antes de cerrar T-29.

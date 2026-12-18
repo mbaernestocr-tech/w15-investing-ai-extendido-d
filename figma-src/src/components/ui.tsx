@@ -40,8 +40,8 @@ export function Aviso({ profesor }: { profesor: string }) {
       <span>
         {modo === "profesor"
           ? profesor
-          : t("Modo real (vista de diseño): en el sitio, datos de Yahoo Finance al último cierre, descargados con yfinance con fines educativos; modelos entrenados por el Equipo A. No es asesoría de inversión. En este mockup las cifras son de ejemplo.",
-              "Real mode (design view): on the site, Yahoo Finance data at the last close, downloaded with yfinance for educational purposes; models trained by Team A. Not investment advice. Figures in this mockup are examples.")}
+          : t("Modo real (vista de diseño): en el sitio, datos de Yahoo Finance al último cierre, descargados con yfinance con fines educativos; modelos entrenados por el sistema. No es asesoría de inversión. En este mockup las cifras son de ejemplo.",
+              "Real mode (design view): on the site, Yahoo Finance data at the last close, downloaded with yfinance for educational purposes; models trained by the project pipeline. Not investment advice. Figures in this mockup are examples.")}
       </span>
     </p>
   );

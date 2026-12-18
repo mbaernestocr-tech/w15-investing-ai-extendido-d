@@ -1,4 +1,4 @@
-/* Señal de texto (senal_texto.html) — TG15 Grupo D, Misiones 2 y 3A (Guías 4 y 5). Lee data_real/12_senal_texto.json.
+/* Señal de texto (senal_texto.html) — TG15, Misiones 2 y 3A (Guías 4 y 5). Lee data_real/12_senal_texto.json.
    Clasificador con división cronológica (AUC con IC 95 % frente a 0,5 y a la tasa base), AUC sin palabras del activo,
    encogimiento con K = 3, 10 y 30, integración con la regla de cuatro señales y prueba de permutación. */
 (function (global) {

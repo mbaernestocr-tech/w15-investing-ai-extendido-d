@@ -1,4 +1,4 @@
-"""TG15 Grupo D · Tema 11: grafo de correlación con centralidad.
+"""TG15 · Tema 11: grafo de correlación con centralidad.
 
 Dos activos se unen si la correlación de sus rendimientos diarios (último año) es al menos UMBRAL.
 Referencia ingenua: redes aleatorias Erdős–Rényi con el mismo número de nodos y aristas (misma densidad).

@@ -1,4 +1,4 @@
-/* Interpretabilidad y deriva (interpretabilidad.html) — TG15 Grupo D, Temas 13 y 14. Lee data_real/17_interpretabilidad.json.
+/* Interpretabilidad y deriva (interpretabilidad.html) — TG15, Temas 13 y 14. Lee data_real/17_interpretabilidad.json.
    Importancia propia del bosque frente a permutación (referencia), semáforo PSI y clasificadores frente a la tasa base. */
 (function (global) {
   "use strict";

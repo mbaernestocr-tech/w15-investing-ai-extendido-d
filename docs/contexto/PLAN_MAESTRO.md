@@ -1,7 +1,7 @@
 ---
 title: "PLAN MAESTRO — EquipoA_ErnestoInvestingAI"
 subtitle: "Sistema Web Integrado Ernesto Investing AI · IHC 2026-II · Semana 13 → Semana 15"
-author: "Equipo A · FISI-UNMSM · preparado con Claude Opus 5.5 el 16-nov-2026"
+author: "Equipo de desarrollo original · FISI-UNMSM · preparado con Claude Opus 5.5 el 16-nov-2026"
 ---
 
 # PLAN MAESTRO — EquipoA_ErnestoInvestingAI
@@ -51,23 +51,9 @@ Versión 1.0 · lunes 16-nov-2026, 13:00 (Lima, UTC−5) · Autor: Claude Opus 5
 - **Entrega:** viernes **20-nov-2026, 18:00** (Aula Virtual). Es un **avance**: el mismo repositorio se mejora para el **proyecto final de la Semana 15**.
 - **Lo que se evalúa en IHC:** cómo se comunican predicciones inciertas, cómo se evita que el usuario las malinterprete, cómo se navega un sistema grande y cómo se mantiene accesible.
 
-## 1.2 Equipo A (11 integrantes)
+## 1.2 Equipo de desarrollo original
 
-| # | Apellidos y nombres | Código |
-|---|---|---|
-| 1 | Arboleda Sanchez, Ericka Sofia | 24200047 |
-| 2 | Cabrejos Palomino, Christian Daniel | 23200242 |
-| 3 | Ccoicca Fernandez, Adrian | 24200154 |
-| 4 | Cerna Sifuentes, Augusto Nicolás | 24200053 |
-| 5 | Grijalva De La Cruz, Rony Smith | 24200058 |
-| 6 | Martines Cancho, Josue (coordinador e integrador) | 24200060 |
-| 7 | Postigo Vega, Diana Carolina | 24200167 |
-| 8 | Siesquen Torres, Katherine Lizbeth | 24200066 |
-| 9 | Tecsi Alanoca, Jean Carlo | 24200068 |
-| 10 | Tonconi Isidro, Maria Sunori | 24200176 |
-| 11 | Villegas Niño, Marco Antonio | 21200266 |
-
-> Nota: la guía dice «Grupos: de 3 a 5 integrantes». El Equipo A tiene 11; el coordinador confirma con el profesor si hace falta. No bloquea el trabajo.
+La lista de integrantes se retiró de esta copia por privacidad; consta en el repositorio de origen.
 
 ## 1.3 Herramientas de IA y su papel
 
@@ -91,7 +77,7 @@ Versión 1.0 · lunes 16-nov-2026, 13:00 (Lima, UTC−5) · Autor: Claude Opus 5
 | **D-06** | Los mockups de Figma Make los escribe **OP** (Opus 5.5 en el chat) con la estructura de proyecto que acepta Figma Make y los importa con el conector de Figma (`send_code_to_figma`): **la primera importación no gasta créditos**. |
 | **D-07** | Accesibilidad para el viernes: **(a)** lector de pantalla + sonificación + resumen hablado; **(c)** puntero con cabeza/mirada + clic por parpadeo o permanencia (MediaPipe); **(d)** gestos de mano (MediaPipe); **(e)** barrido con un solo interruptor; **(f)** preferencias visuales. **(b) comandos de voz va en la última fase** (viernes, solo si todo lo anterior está verde; si no, Semana 15). |
 | **D-08** | Repositorio **público**: `github.com/JosMart04/EquipoA_ErnestoInvestingAI` (sin «S13», porque sigue en la Semana 15). GitHub Pages desde `main` / raíz → `https://josmart04.github.io/EquipoA_ErnestoInvestingAI/`. **No es fork**: se copia el contenido del repo base. |
-| **D-09** | Los archivos entregables sí siguen el patrón de la guía: `S13_EquipoA_Informe.pdf`, etc. (el nombre del repo es decisión del equipo). |
+| **D-09** | Los archivos entregables sí siguen el patrón de la guía: `S13_Informe.pdf`, etc. (el nombre del repo es decisión del equipo). |
 | **D-10** | Todos los integrantes reciben tareas de **prueba** (Anexo A), aunque CC y CX también prueban automáticamente. |
 | **D-11** | El **video** es opcional (no es requisito): lo produce CX al final de la semana con voces y música de ElevenLabs, si hay tiempo. |
 | **D-12** | El sitio sigue siendo **HTML + CSS + JS puro sin compilación** (regla de la guía). Las únicas dependencias en tiempo de ejecución son **ECharts 5.5.1** (la que fija la guía) y **MediaPipe Tasks Vision**, que **solo se carga cuando el usuario activa la cámara**. Esta excepción se declara en el informe. Python y Node se usan **solo** para el pipeline y las pruebas, nunca para servir el sitio. |
@@ -241,7 +227,7 @@ Cada requisito tiene un ID. Todo PR menciona los IDs que cubre. «Verificación�
 | R-ENT-01 | Enlace de solo lectura del archivo de Figma | Enlace |
 | R-ENT-02 | Repositorio público con `README.md`, `figma-src/`, `data/` y el sitio | Enlace |
 | R-ENT-03 | Sistema desplegado con los 9 módulos funcionando | Enlace |
-| R-ENT-04 | **Informe PDF de 8 a 12 páginas**: arquitectura, decisiones de diseño por módulo, capturas, interpretación del backtesting, limitaciones y declaración de uso de IA | `S13_EquipoA_Informe.pdf` |
+| R-ENT-04 | **Informe PDF de 8 a 12 páginas**: arquitectura, decisiones de diseño por módulo, capturas, interpretación del backtesting, limitaciones y declaración de uso de IA | `S13_Informe.pdf` |
 | R-ENT-05 | `PROMPTS_USADOS.md` con los prompts **literales** de Claude y Figma Make que realmente se usaron | Archivo en la raíz |
 | R-ETI-01 | Todo código o texto asistido por IA se ejecuta, verifica y declara | Informe + commits con coautoría |
 | R-ETI-02 | No presentar datos sintéticos como reales ni pronósticos como asesoría de inversión | Avisos por modo |
@@ -372,7 +358,7 @@ EquipoA_ErnestoInvestingAI/
 │   ├── plan/                 # PLAN_IMPLEMENTACION.md (lo escribe Fable hoy)
 │   ├── CONTRATO_DATOS.md     # Versión viva del contrato (sección 5)
 │   ├── capturas/             # Capturas para el informe (claro, oscuro, 390 px, ambos modos)
-│   ├── informe/              # Fuente del informe y S13_EquipoA_Informe.pdf
+│   ├── informe/              # Fuente del informe y S13_Informe.pdf
 │   └── guia-usuario/         # Guía de accesibilidad y atajos
 └── .github/
     ├── workflows/actualizar-datos.yml   # cron diario (D-04)
@@ -1025,7 +1011,7 @@ python -m http.server 8000      # abrir http://127.0.0.1:8000
 | F6 · Pipeline real | **CX** | `pipeline/*`, `data_real/*`, `actualizar-datos.yml`, `tools/validar_contrato.py`, fixtures |
 | F7 · Pruebas E2E, a11y y datos + CI | **CX** | `tests/e2e`, `tests/a11y`, `tests/datos`, `qa.yml` |
 | F8 · Auditoría P08 independiente | **CX** | `docs/informe/auditoria_P08.md` |
-| F9 · Documentación e informe | **CX** | `README.md`, `PROMPTS_USADOS.md`, `docs/informe/S13_EquipoA_Informe.pdf`, `docs/guia-usuario/` |
+| F9 · Documentación e informe | **CX** | `README.md`, `PROMPTS_USADOS.md`, `docs/informe/S13_Informe.pdf`, `docs/guia-usuario/` |
 | F10 · Figma Make | **OP** + Josué | Archivo de Make, enlace y `figma-src/` |
 | F11 · Pruebas humanas | HUM | Issues (Anexo A) |
 | F12 · Video (opcional) | **CX** | Video con voces y música de ElevenLabs (fuera del repo; enlace en el README) |
@@ -1200,7 +1186,7 @@ Nadie rompe el contrato sin `ACK`.
 
 - [ ] Repositorio público sin credenciales (escaneo limpio)
 - [ ] GitHub Pages operativo y probado desde un celular real
-- [ ] `S13_EquipoA_Informe.pdf` de 8 a 12 páginas
+- [ ] `S13_Informe.pdf` de 8 a 12 páginas
 - [ ] Enlaces registrados en la tabla del curso / Aula Virtual
 
 ---

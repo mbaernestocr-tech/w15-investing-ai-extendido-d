@@ -1,4 +1,4 @@
-"""Misión 2 del Grupo D: cinco motores de sentimiento y señal de texto (se corre en local; deja el resultado en TG15/datos).
+"""Misión 2 del sistema: cinco motores de sentimiento y señal de texto (se corre en local; deja el resultado en TG15/datos).
 
 Basado en los notebooks de las Guías 3 y 4 del Lab 14 (E. Cancho-Rodríguez, CC BY 4.0), con los 10 activos del grupo.
 Los modelos de Hugging Face (FinBERT, Qwen y RoBERTa) pesan cientos de MB: correrlos en GitHub Actions cada día no es
@@ -12,7 +12,7 @@ Modificaciones del grupo:
   (a) quinto motor: cardiffnlp/twitter-roberta-base-sentiment-latest (RoBERTa entrenado con tuits).
   (b) AUC sin las palabras que identifican al activo.
   (c) encogimiento con K = 3, 10 y 30, y qué activos cambian de lado respecto de la mediana 0,5.
-Uso: python TG15/herramientas/texto_grupoD.py   (desde la raíz del repo)"""
+Uso: python TG15/herramientas/texto.py   (desde la raíz del repo)"""
 import json
 import re
 import sys
@@ -51,7 +51,7 @@ def ultimo(patron):
 
 
 # ───────────── Mensajes etiquetados ─────────────
-propios = pd.read_csv(ultimo("*_stocktwits_grupoD.csv"), encoding="utf-8-sig").fillna("")
+propios = pd.read_csv(ultimo("*_stocktwits.csv"), encoding="utf-8-sig").fillna("")
 propios["origen"] = "grupo"
 partes = [propios]
 if RESPALDO is not None:
@@ -209,7 +209,7 @@ def matriz(ts, L):
 
 
 final = LogisticRegression(C=1.0, max_iter=2000, class_weight="balanced", random_state=SEMILLA).fit(matriz(ev["texto"], Lall), ev["y"])
-docs = pd.read_csv(ultimo("*_noticias_grupoD.csv"), encoding="utf-8-sig").fillna("")
+docs = pd.read_csv(ultimo("*_noticias.csv"), encoding="utf-8-sig").fillna("")
 docs = docs[docs["ticker"].isin(ACTIVOS) & (docs["titulo"].str.len() >= 20)].drop_duplicates(["ticker", "titulo"]).copy()
 docs["p"] = final.predict_proba(matriz(docs["titulo"], docs["titulo"].apply(limpiar)))[:, 1]
 senal = []
@@ -236,8 +236,8 @@ resultado = {
     "senal_por_activo": senal, "k_principal": 10, "cambian_de_lado_k3_k30": cambian,
     "titulares_puntuados": int(len(docs)),
 }
-(DATOS / f"{HOY}_motores_grupoD.json").write_text(json.dumps(motores, ensure_ascii=False, indent=1), encoding="utf-8")
-(DATOS / f"{HOY}_senal_grupoD.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=1), encoding="utf-8")
+(DATOS / f"{HOY}_motores.json").write_text(json.dumps(motores, ensure_ascii=False, indent=1), encoding="utf-8")
+(DATOS / f"{HOY}_senal.json").write_text(json.dumps(resultado, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps({"tabla": tabla, "contradicciones": motores["contradicciones"], "recomendado": motores["recomendado"]}, ensure_ascii=False, indent=1))
 print(json.dumps({k: v for k, v in resultado["modelo"].items() if k != "palabras_quitadas"}, ensure_ascii=False))
 print(json.dumps(senal, ensure_ascii=False))

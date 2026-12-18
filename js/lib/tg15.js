@@ -1,4 +1,4 @@
-/* Utilidades comunes de las páginas TG15 del Grupo D: tablas accesibles, cifras, gráficos SVG simples y estados con
+/* Utilidades comunes de las páginas TG15 del sistema: tablas accesibles, cifras, gráficos SVG simples y estados con
    palabra además de color. Todo dato que viene de un JSON pasa por EIA.esc antes de insertarse. */
 (function (global) {
   "use strict";

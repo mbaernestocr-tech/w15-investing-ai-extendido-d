@@ -4,6 +4,6 @@ Noticias y tablas recolectadas o precalculadas por el grupo, siempre con fecha e
 
 | Archivo esperado | Quién | Para cuándo |
 |---|---|---|
-| `AAAA-MM-DD_noticias_grupoD.csv` | Franco | Lo primero |
-| `AAAA-MM-DD_stocktwits_grupoD.csv` | Franco | Lo primero |
+| `AAAA-MM-DD_noticias.csv` | Franco | Lo primero |
+| `AAAA-MM-DD_stocktwits.csv` | Franco | Lo primero |
 | Tablas precalculadas de motores o señal (si Actions no alcanza) | Renzo / Leonardo | Apenas estén |

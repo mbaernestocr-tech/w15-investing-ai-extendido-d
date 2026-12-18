@@ -1,4 +1,4 @@
-/* Clustering de activos (clustering_activos.html) — TG15 Grupo D, Tema 9. Lee data_real/14_clustering_activos.json.
+/* Clustering de activos (clustering_activos.html) — TG15, Tema 9. Lee data_real/14_clustering_activos.json.
    Dendrograma de Ward, K elegido por silueta, comparación con k-medias y con la referencia (agrupación por sector). */
 (function (global) {
   "use strict";
@@ -31,13 +31,13 @@
     h += `<p>${esc(t("clustering_activos.lectura", { sesiones: EIA.fmt.ent(d.metodo.sesiones), desde: EIA.fmt.fecha(d.metodo.desde), hasta: EIA.fmt.fecha(d.metodo.hasta) }))}</p>`;
     let html = TG.seccion("h-resumen", t("tg15.resumen"), h, t("clustering_activos.referencia_ayuda"));
 
-    const grupoD = d.activos.filter(a => a.del_grupo_d).map(a => a.ticker);
+    const activosModulo = d.activos.filter(a => a.del_grupo_d).map(a => a.ticker);
     html += TG.seccion("h-dendro", t("clustering_activos.dendrograma"),
-      TG.dendrograma(d.dendrograma.icoord, d.dendrograma.dcoord, d.dendrograma.hojas, { corte: d.dendrograma.altura_corte, titulo: t("clustering_activos.dendrograma"), destacar: grupoD }),
+      TG.dendrograma(d.dendrograma.icoord, d.dendrograma.dcoord, d.dendrograma.hojas, { corte: d.dendrograma.altura_corte, titulo: t("clustering_activos.dendrograma"), destacar: activosModulo }),
       t("clustering_activos.dendrograma_ayuda"));
 
     const filas = grupos(d).map(g => [esc(t("clustering_activos.grupo_n", { n: g.grupo })), esc(EIA.fmt.ent(g.activos.length)),
-      g.activos.map(x => (grupoD.includes(x) ? `<strong>${esc(x)}</strong>` : esc(x))).join(", ")]);
+      g.activos.map(x => (activosModulo.includes(x) ? `<strong>${esc(x)}</strong>` : esc(x))).join(", ")]);
     html += TG.seccion("h-grupos", t("clustering_activos.grupos"), TG.tabla(t("clustering_activos.grupos"),
       [t("clustering_activos.col_grupo"), t("clustering_activos.col_n"), t("clustering_activos.col_activos")], filas), t("clustering_activos.grupos_ayuda"));
 

@@ -1,6 +1,6 @@
 # Pruebas con personas: declaración (Spec W14 G.7.4)
 
-**En la Semana 14 el Equipo A no hizo pruebas con personas.** Lo decidió Josué el 29-nov-2026 (D-27 en
+**En la Semana 14 el sistema no hizo pruebas con personas.** Lo decidió Josué el 29-nov-2026 (D-27 en
 `docs/ia/DECISIONES.md`) al aprobar el plan de la versión final.
 
 Consecuencias, declaradas donde corresponde:

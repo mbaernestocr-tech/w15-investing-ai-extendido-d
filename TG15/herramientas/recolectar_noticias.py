@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Recolector de noticias del Grupo D (TG15, Misión 1).
+"""Recolector de noticias del sistema (TG15, Misión 1).
 Adaptado de scripts/recolectar_noticias.py del repo mineria-textos-bursatil-dm-lab14 (E. Cancho-Rodríguez, CC BY 4.0).
 Cambios del grupo:
   - solo los 10 activos del grupo (5 mineras y 5 tecnológicas);
@@ -7,14 +7,14 @@ Cambios del grupo:
   - fuente nueva general: Mining.com RSS (robots.txt solo bloquea /wp-admin/, /?s= y /search/);
   - guarda TODOS los documentos crudos (antes de deduplicar) para comparar reglas de deduplicación;
   - guarda el robots.txt consultado y el estado de cada fuente.
-Uso: python recolectar_noticias_grupoD.py <carpeta_salida>"""
+Uso: python recolectar_noticias.py <carpeta_salida>"""
 import csv, hashlib, html, json, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 import feedparser, requests
 
 SALIDA = sys.argv[1] if len(sys.argv) > 1 else "."
 HOY = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-UA = {"User-Agent": "Mozilla/5.0 (proyecto educativo Mineria de Datos, Grupo D; solo lectura)"}
+UA = {"User-Agent": "Mozilla/5.0 (proyecto educativo Mineria de Datos, el sistema; solo lectura)"}
 ACTIVOS_GRUPO = ["BVN", "SCCO", "BHP", "FSM", "B", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]
 UNIVERSO = [a for a in json.load(urllib.request.urlopen(
     "https://raw.githubusercontent.com/mbaernestocr-tech/w14-investing-ai-linea-base/main/data/01_universo_tickers.json")) if a["ticker"] in ACTIVOS_GRUPO]
@@ -137,7 +137,7 @@ for fuente, url in [("MarketWatch RSS", "https://feeds.marketwatch.com/marketwat
 
 # Documentos crudos (antes de deduplicar): la Misión 1 compara dos reglas de deduplicación sobre ellos
 campos_crudos = ["fuente", "familia", "ticker", "variante", "titulo", "resumen", "enlace", "fecha_utc", "etiqueta_usuario"]
-with open(f"{SALIDA}/{HOY}_noticias_crudas_grupoD.csv", "w", newline="", encoding="utf-8-sig") as f:
+with open(f"{SALIDA}/{HOY}_noticias_crudas.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=campos_crudos, extrasaction="ignore"); w.writeheader(); w.writerows(docs)
 # robots.txt de las fuentes nuevas, consultado en el momento de la recolección
 robots = {}
@@ -155,7 +155,7 @@ for d in docs:
     if not clave[1] or clave in vistos: continue
     vistos.add(clave); d["id"] = hashlib.sha1("|".join(clave).encode()).hexdigest()[:10]; finales.append(d)
 campos = ["id", "fuente", "familia", "ticker", "variante", "titulo", "resumen", "enlace", "fecha_utc", "etiqueta_usuario"]
-ruta = f"{SALIDA}/{HOY}_noticias_grupoD.csv"
+ruta = f"{SALIDA}/{HOY}_noticias.csv"
 with open(ruta, "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=campos); w.writeheader(); w.writerows(finales)
 meta = {"generado_utc": datetime.now(timezone.utc).isoformat(), "documentos_crudos": len(docs), "documentos_unicos": len(finales),
@@ -163,5 +163,5 @@ meta = {"generado_utc": datetime.now(timezone.utc).isoformat(), "documentos_crud
 for d in finales:
     meta["por_fuente"][d["fuente"]] = meta["por_fuente"].get(d["fuente"], 0) + 1
     meta["por_ticker"][d["ticker"]] = meta["por_ticker"].get(d["ticker"], 0) + 1
-json.dump(meta, open(f"{SALIDA}/{HOY}_noticias_meta_grupoD.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(meta, open(f"{SALIDA}/{HOY}_noticias_meta.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("OK", ruta, len(finales), "documentos únicos de", len(docs), "crudos"); print(meta["por_fuente"])

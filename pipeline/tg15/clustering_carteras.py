@@ -1,4 +1,4 @@
-"""TG15 Grupo D · Misión 4: clustering de carteras (exportador de 13_clustering_carteras.json).
+"""TG15 · Misión 4: clustering de carteras (exportador de 13_clustering_carteras.json).
 
 Mismo método que la Guía 5 y que js/lib/clustering_core.js (que calcula en el navegador): distancia sqrt(0,5 (1 - rho))
 sobre 04_matriz_correlacion_covarianza.json, enlace promedio, corte por distancia y seis métricas, más la métrica del

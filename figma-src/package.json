@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Mockups de Figma Make del sistema Ernesto Investing AI (Equipo A, IHC 2026-II, FISI-UNMSM). Datos de muestra del profesor (sintéticos).",
+  "description": "Mockups de Figma Make del sistema Ernesto Investing AI (el sistema, IHC 2026-II, FISI-UNMSM). Datos de muestra del profesor (sintéticos).",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

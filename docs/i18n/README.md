@@ -21,7 +21,7 @@ La función `medir()` de [`js/lib/i18n-calidad.js`](../../js/lib/i18n-calidad.js
 
 ## Versiones A y B
 
-- **A (antes):** el sitio en la etiqueta git [`i18n-antes`](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/releases/tag/i18n-antes), antes de los cambios de este laboratorio.
+- **A (antes):** el sitio en la etiqueta git [`i18n-antes`](https://github.com/JosMart04/ErnestoInvestingAI/releases/tag/i18n-antes), antes de los cambios de este laboratorio.
   - Esa versión solo carga `i18n/es-PE.json`, así que la herramienta le entrega el diccionario del idioma medido en su lugar.
   - El `<html>` queda en `lang="es-PE"` y sin `dir`, como en la versión A del ejercicio 13.2.
 - **B (después):** el sitio actual, con `?lang=<locale>`.

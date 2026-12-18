@@ -92,7 +92,7 @@
     "anuncio_tema_oscuro": "Dunkles Design aktiviert.",
     "anuncio_tema_claro": "Helles Design aktiviert.",
     "anuncio_idioma": "Sprache: Deutsch (Deutschland).",
-    "pie_creditos": "Gruppe D · Data Mining · FISI-UNMSM. Basisversion von Team A (IHC 2026-II). Basissystem und synthetische Daten von Ernesto D. Cancho-Rodríguez (CC BY 4.0).",
+    "pie_creditos": "Investing AI · Forschungs- und Demonstrationsversion. Basissystem und synthetische Daten von Ernesto D. Cancho-Rodríguez (CC BY 4.0). Herkunft und Danksagung unter „Über“.",
     "configuracion": "Einstellungen",
     "borrador": "Mit KI erstellter Übersetzungsentwurf: Er kann Fehler enthalten und muss noch von Muttersprachlern geprüft werden.",
     "pseudo_activa": "Pseudolokalisierung ist aktiv: Die Texte werden verlängert, um die Oberfläche zu testen.",
@@ -194,8 +194,8 @@
       "interpretabilidad": "This module always shows the real data published by the group's pipeline."
     },
     "real": {
-      "global": "Reale Daten von Yahoo Finance zum Schlusskurs vom {fecha}, zu Lehrzwecken mit yfinance heruntergeladen (einem nicht mit Yahoo verbundenen Projekt); sie können verzögert sein oder Fehler enthalten. Modelle von Team A trainiert. Keine Anlageberatung.",
-      "generico": "Reale Daten von Yahoo Finance zum Schlusskurs vom {fecha} (zu Lehrzwecken mit yfinance heruntergeladen; können verzögert sein oder Fehler enthalten) · Modelle von Team A trainiert · Keine Anlageberatung",
+      "global": "Reale Daten von Yahoo Finance zum Schlusskurs vom {fecha}, zu Lehrzwecken mit yfinance heruntergeladen (einem nicht mit Yahoo verbundenen Projekt); sie können verzögert sein oder Fehler enthalten. Modelle von dem Entwicklungsteam trainiert. Keine Anlageberatung.",
+      "generico": "Reale Daten von Yahoo Finance zum Schlusskurs vom {fecha} (zu Lehrzwecken mit yfinance heruntergeladen; können verzögert sein oder Fehler enthalten) · Modelle von dem Entwicklungsteam trainiert · Keine Anlageberatung",
       "trading": "Reale Preise von Yahoo Finance zum Schlusskurs vom {fecha} · die Orders sind simuliert · Keine Anlageberatung",
       "leaderboard": "Fiktive Beispielliga · Ihr Rang nutzt reale Preise zum Schlusskurs vom {fecha} · Keine Anlageberatung",
       "sin_datos": "Realer Modus: Es wurden noch keine realen Daten veröffentlicht.",
@@ -205,7 +205,7 @@
         "other": "Hinweis: Diese Daten sind {n} Handelstage alt."
       },
       "corte_historico": "Sie sehen die Modelle mit Stichtag {corte}: Sie nutzten nur Daten bis zu diesem Datum.",
-      "recomendaciones": "Echte Daten von Yahoo Finance zum Schlusskurs vom {fecha} · Lernempfehlungen aus den Modellen von Team A · Keine Anlageberatung"
+      "recomendaciones": "Echte Daten von Yahoo Finance zum Schlusskurs vom {fecha} · Lernempfehlungen aus den Modellen von dem Entwicklungsteam · Keine Anlageberatung"
     }
   },
   "ficha": {
@@ -1593,7 +1593,7 @@
     "real_titulo": "Was echt ist",
     "sintetico_titulo": "Was synthetisch ist",
     "ia_titulo": "Einsatz künstlicher Intelligenz",
-    "ia": "Code, Übersetzungsentwürfe und Dokumentation entstanden mit KI-Assistenten (Claude Code und Codex), unter der Aufsicht von Team A für die Basisversion und von Gruppe D für die neuen Data-Mining-Module.",
+    "ia": "Code, Übersetzungsentwürfe und Dokumentation entstanden mit KI-Assistenten (Claude Code und Codex), unter der Aufsicht von dem Entwicklungsteam für die Basisversion und von Gruppe D für die neuen Data-Mining-Module.",
     "tec_titulo": "Technologien und Lizenzen",
     "col_tec": "Technologie",
     "col_uso": "Verwendung",

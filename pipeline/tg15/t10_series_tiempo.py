@@ -1,4 +1,4 @@
-"""TG15 Grupo D · Tema 10: series de tiempo (ARIMA sobre el logaritmo del precio) para los 10 activos del grupo.
+"""TG15 · Tema 10: series de tiempo (ARIMA sobre el logaritmo del precio) para los 10 activos del grupo.
 
 Pronóstico a 30 sesiones con banda del 80 %. Referencia ingenua: la persistencia (el último precio se repite).
 Evaluación honesta con origen móvil: 4 orígenes en el último medio año, cada uno pronostica 30 sesiones con lo que se

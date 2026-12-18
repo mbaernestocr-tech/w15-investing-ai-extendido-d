@@ -1,6 +1,6 @@
-"""TG15 Grupo D · Misiones 2 y 3A: señal de texto e integración en la recomendación (12_senal_texto.json).
+"""TG15 · Misiones 2 y 3A: señal de texto e integración en la recomendación (12_senal_texto.json).
 
-- Motores (Guía 3) y clasificador de texto (Guía 4): los calcula TG15/herramientas/texto_grupoD.py en local (FinBERT,
+- Motores (Guía 3) y clasificador de texto (Guía 4): los calcula TG15/herramientas/texto.py en local (FinBERT,
   Qwen y RoBERTa pesan cientos de MB) y deja dos JSON con fecha en TG15/datos/; aquí se leen los más recientes.
 - Integración (Guía 5, sección 15.2.4): regla de cuatro señales, la misma que js/recomendaciones.js:
     clasificadores (05) · regresión (06) · tendencia (10) · texto (12, SUBE si la señal supera la mediana 0,5).
@@ -26,7 +26,7 @@ MEDIANA = 0.5
 def ultimo(patron):
     archivos = sorted(DATOS.glob(patron))
     if not archivos:
-        raise FileNotFoundError(f"No hay {patron} en TG15/datos: corre TG15/herramientas/texto_grupoD.py")
+        raise FileNotFoundError(f"No hay {patron} en TG15/datos: corre TG15/herramientas/texto.py")
     return json.loads(archivos[-1].read_text(encoding="utf-8"))
 
 
@@ -62,8 +62,8 @@ def regla4(s, texto):
 
 
 def generar(ctx):
-    motores = ultimo("*_motores_grupoD.json")
-    sen = ultimo("*_senal_grupoD.json")
+    motores = ultimo("*_motores.json")
+    sen = ultimo("*_senal.json")
     s = ctx["salida"]
     c05, c06, c10 = s["05"], s["06"], s["10"]
     prob = {x["ticker"]: x["prob_k10"] for x in sen["senal_por_activo"]}

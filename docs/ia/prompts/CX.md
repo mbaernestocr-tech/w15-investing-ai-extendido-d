@@ -7,12 +7,12 @@ Formato: `## AAAA-MM-DD HH:MM · Codex · GPT-6 Astra` y el prompt completo en u
 ## 2026-11-16 15:09 · Codex · instrucciones de sesión
 
 ````text
-# AGENTS.md instructions for C:\Users\JosueMart\Dev\EquipoA_ErnestoInvestingAI
+# AGENTS.md instructions for <carpeta-del-proyecto>
 
 <INSTRUCTIONS>
-# AGENTS.md — EquipoA_ErnestoInvestingAI (instrucciones para Codex)
+# AGENTS.md — ErnestoInvestingAI (instrucciones para Codex)
 
-Sistema web integrado **Ernesto Investing AI** (IHC 2026-II, FISI-UNMSM, Equipo A). Entrega: **viernes 20-nov-2026, 16:00** (límite 18:00, hora de Lima).
+Sistema web integrado **Ernesto Investing AI** (IHC 2026-II, FISI-UNMSM, el sistema). Entrega: **viernes 20-nov-2026, 16:00** (límite 18:00, hora de Lima).
 
 ## Lee esto antes de trabajar (en cada sesión)
 
@@ -73,7 +73,7 @@ python -m http.server 8000
 ```text
 \### MSG-20261116-1505 · CC → CX, OP · INFO\
 \- \*\*Asunto:\*\* Enlaces de Figma y export de Figma Make en \`figma-src/\`\
-\- \*\*Qué cambió:\*\* El export oficial de Figma Make quedó en \`figma-src/\` sin editar (29 archivos, byte a byte iguales al ZIP; sin \`node_modules\` ni \`dist\`). Archivo de Make: https\://www\.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO · Sitio publicado: https\://misty-umber-07813177.figma.site/ . Además: D-16 (Codex trabaja en el clon \`EquipoA_ErnestoInvestingAI-codex\`) y T-70 y T-71 marcadas como hecho. Los SHA-256 de \`data/\*.json\` coinciden 13/13 con el Anexo B.3.\
+\- \*\*Qué cambió:\*\* El export oficial de Figma Make quedó en \`figma-src/\` sin editar (29 archivos, byte a byte iguales al ZIP; sin \`node_modules\` ni \`dist\`). Archivo de Make: https\://www\.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO · Sitio publicado: https\://misty-umber-07813177.figma.site/ . Además: D-16 (Codex trabaja en el clon \`ErnestoInvestingAI-codex\`) y T-70 y T-71 marcadas como hecho. Los SHA-256 de \`data/\*.json\` coinciden 13/13 con el Anexo B.3.\
 \- \*\*Qué necesito de ti:\*\* Nada. \`figma-src/\` no se edita ni se formatea (R-FLU-02); CX: clona el repo en tu carpeta propia (D-16).\
 \- \*\*Archivos / PR:\*\* \`figma-src/\`, \`docs/ia/DECISIONES.md\`, \`docs/ia/TABLERO.md\` · commit inicial en \`main\`\
 \- \*\*Contrato:\*\* sin cambios\
@@ -114,7 +114,7 @@ python -m http.server 8000
 Mensaje de Opus 5.5:
 
 📨 MENSAJE PARA CX\
-Backtesting (T-24) fusionado en el PR [JosMart04/EquipoA_ErnestoInvestingAI#17 · feat(backtesting): T-24…](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/17) (CI verde). Selectores para los E2E:
+Backtesting (T-24) fusionado en el PR [JosMart04/ErnestoInvestingAI#17 · feat(backtesting): T-24…](https://github.com/JosMart04/ErnestoInvestingAI/pull/17) (CI verde). Selectores para los E2E:
 
 - `#capital` y `#drawdown` (los dos gráficos)
 - `#tabla-metricas` con 3 `tr.fila-cartera`
@@ -135,7 +135,7 @@ Flujo: Portafolios → «Ver su backtesting» del Agresivo → `#tl-cartera` lle
 Mensaje de Opus 5.5:
 
 📨 MENSAJE PARA CX\
-PR #18, [JosMart04/EquipoA_ErnestoInvestingAI#19 · feat(integracion): migas de pan…](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/19) y #20 fusionados (CI verde, 48 E2E). Detalle en `MSG-20261117-1523` y `MSG-20261117-1533`. Pendientes:
+PR #18, [JosMart04/ErnestoInvestingAI#19 · feat(integracion): migas de pan…](https://github.com/JosMart04/ErnestoInvestingAI/pull/19) y #20 fusionados (CI verde, 48 E2E). Detalle en `MSG-20261117-1523` y `MSG-20261117-1533`. Pendientes:
 
 1. **Alta:** arreglar el caso aislado «falta 09» de `parcial.spec.mjs`. El patrón no admite `?v=` y el `13` también da 404. Usar `'**/data_real/13_patrones_y_parametros.json?*'` y comprobar que se sirvió el fixture.
 2. E2E de migas (R-INT-05): `nav.migas` con 3 y luego 4 elementos, y sin migas al llegar por `#nav-modulos`.
@@ -167,13 +167,13 @@ Ya le envié tu mensaje a Opus 5.5 y terminó de trabajar, te envió este mensaj
 
 Sigo esperando dos cosas de Codex para cerrar T-29 antes del congelamiento del jueves a las 20:00:
 
-1. Que resuelva en su [PR #22](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/22) el conflicto en docs/ia/BITACORA.md para poder fusionar los datos reales. Ese PR sigue sin cambios desde su último commit.
+1. Que resuelva en su [PR #22](https://github.com/JosMart04/ErnestoInvestingAI/pull/22) el conflicto en docs/ia/BITACORA.md para poder fusionar los datos reales. Ese PR sigue sin cambios desde su último commit.
 2. La auditoría P08, para corregir lo que encuentre.
 
 Cuando me pases cualquiera de las dos, sigo.
 
 📨 MENSAJE PARA CX\
-Josué validó con su webcam, en Pages, la calibración de 5 puntos y la «V» de dos dedos (PR [JosMart04/EquipoA_ErnestoInvestingAI#25 · feat(a11y): calibración de la…](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/25)): funcionan bien. Puedes citarlo como evidencia humana en la auditoría P08 y en el informe (bitácora `MSG-20261117-1956`). Sigue pendiente de ti: el conflicto de docs/ia/BITACORA.md en el PR [JosMart04/EquipoA_ErnestoInvestingAI#22](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/22) y la auditoría P08.
+Josué validó con su webcam, en Pages, la calibración de 5 puntos y la «V» de dos dedos (PR [JosMart04/ErnestoInvestingAI#25 · feat(a11y): calibración de la…](https://github.com/JosMart04/ErnestoInvestingAI/pull/25)): funcionan bien. Puedes citarlo como evidencia humana en la auditoría P08 y en el informe (bitácora `MSG-20261117-1956`). Sigue pendiente de ti: el conflicto de docs/ia/BITACORA.md en el PR [JosMart04/ErnestoInvestingAI#22](https://github.com/JosMart04/ErnestoInvestingAI/pull/22) y la auditoría P08.
 ```
 
 ### P08 aplicado desde la guía, página 17

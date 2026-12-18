@@ -98,4 +98,4 @@ Misma medición después de todo W14 (rutas, vigilancia, Recomendaciones, aceler
 - **PWA detectada:** manifiesto en todas las páginas y service worker registrado (columnas `manifest` y `sw`).
 - **axe:** sin violaciones; **errores JS:** 0; **desborde:** 0 a 360, 768 y 1366 px.
 - El análisis completo, con figuras por página y la comparación con la auditoría del docente, está en el notebook
-  ejecutado [`notebooks/S14_EquipoA_rendimiento_antes_despues.ipynb`](../../notebooks/S14_EquipoA_rendimiento_antes_despues.ipynb).
+  ejecutado [`notebooks/S14_rendimiento_antes_despues.ipynb`](../../notebooks/S14_rendimiento_antes_despues.ipynb).

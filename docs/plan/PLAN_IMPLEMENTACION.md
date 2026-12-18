@@ -6,7 +6,7 @@
 
 ## Contexto
 
-El repo `JosMart04/EquipoA_ErnestoInvestingAI` tiene hoy solo la base del profesor (4 módulos heredados que funcionan, 5 páginas stub, `js/common.js` de 28 líneas y `css/styles.css` de 37) más el paquete de contexto y `figma-src/`. Hay que convertirlo, antes del viernes 20-nov 16:00, en un solo sitio integrado de 9 módulos con doble modo de datos, i18n y accesibilidad. Fable trabaja solo hoy; desde mañana sigue Opus 5.5 (CC-O) leyendo este plan y `docs/ia/HANDOFF.md`. Este plan fija la arquitectura, las APIs y las tareas T-01…T-29 para que otro modelo las ejecute sin ambigüedad, y define lo que Fable construye hoy.
+El repo `JosMart04/ErnestoInvestingAI` tiene hoy solo la base del profesor (4 módulos heredados que funcionan, 5 páginas stub, `js/common.js` de 28 líneas y `css/styles.css` de 37) más el paquete de contexto y `figma-src/`. Hay que convertirlo, antes del viernes 20-nov 16:00, en un solo sitio integrado de 9 módulos con doble modo de datos, i18n y accesibilidad. Fable trabaja solo hoy; desde mañana sigue Opus 5.5 (CC-O) leyendo este plan y `docs/ia/HANDOFF.md`. Este plan fija la arquitectura, las APIs y las tareas T-01…T-29 para que otro modelo las ejecute sin ambigüedad, y define lo que Fable construye hoy.
 
 ## 1. Estado real verificado (lunes 16-nov)
 

@@ -30,7 +30,7 @@ export const PAGINAS = ["index.html", "watchlist.html", "trading.html", "leaderb
 
 /** Todas las páginas del sitio: los 9 módulos de la base, las de la iteración 2 (Spec W13 G.4) y Recomendaciones (W14). */
 export const PAGINAS_SITIO = [...PAGINAS, "configuracion.html", "activo.html", "comparador.html", "ordenes.html", "perfil.html", "ayuda.html", "acerca.html", "recomendaciones.html",
-  // TG15 Grupo D
+  // TG15
   "noticias.html", "sentimiento.html", "senal_texto.html", "clustering_carteras.html", "clustering_activos.html", "grafo_correlacion.html", "series_tiempo.html", "interpretabilidad.html"];
 
 /** Manifiesto de idiomas y diccionario de cada uno (locales/). */

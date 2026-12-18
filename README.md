@@ -4,22 +4,25 @@
 
 **Sistema web de modelos predictivos para el mercado bursátil: clasificación de tendencia, regresión de precios y optimización de carteras, con datos reales de Yahoo Finance actualizados automáticamente en la nube.**
 
-[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github)](https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/)
-[![QA](https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/qa.yml/badge.svg)](https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/qa.yml)
-[![Datos](https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/actualizar-datos.yml/badge.svg)](https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/actualizar-datos.yml)
+[![Demo](https://img.shields.io/badge/demo-GitHub%20Pages-2ea44f?logo=github)](https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/)
+[![QA](https://github.com/mbaernestocr-tech/w15-investing-ai-extendido-d/actions/workflows/qa.yml/badge.svg)](https://github.com/mbaernestocr-tech/w15-investing-ai-extendido-d/actions/workflows/qa.yml)
+[![Datos](https://github.com/mbaernestocr-tech/w15-investing-ai-extendido-d/actions/workflows/actualizar-datos.yml/badge.svg)](https://github.com/mbaernestocr-tech/w15-investing-ai-extendido-d/actions/workflows/actualizar-datos.yml)
 [![WCAG 2.2 AA](https://img.shields.io/badge/accesibilidad-WCAG%202.2%20AA-005a9c)](#accesibilidad)
 [![Licencia](https://img.shields.io/badge/licencia-CC%20BY%204.0-lightgrey)](LICENSE)
 
-https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/
+https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/
 
 </div>
 
 > [!IMPORTANT]
-> Proyecto **educativo y de demostración**. Los pronósticos, las carteras y los backtests **no son asesoría de inversión**. El Trading y la liga son **simulados**: no se conectan cuentas ni se ejecutan órdenes reales.
+> Proyecto de **investigación y versión de demostración**. Los pronósticos, las carteras y los backtests **no son asesoría de inversión**. El Trading y la liga son **simulados**: no se conectan cuentas ni se ejecutan órdenes reales.
 
 ## Contenido
 
 - [Qué es](#qué-es)
+- [Qué agrega esta versión respecto de la línea base](#qué-agrega-esta-versión-respecto-de-la-línea-base)
+- [Actualización automática de esta versión](#actualización-automática-de-esta-versión)
+- [Uso como demostración de la investigación](#uso-como-demostración-de-la-investigación)
 - [Demo y URLs](#demo-y-urls)
 - [Los dos modos de datos: DataLab y Reales · Yahoo](#los-dos-modos-de-datos-datalab-y-reales--yahoo)
 - [Cómo funciona de punta a punta](#cómo-funciona-de-punta-a-punta)
@@ -47,45 +50,91 @@ Un sitio web completo (HTML, CSS y JavaScript puros, sin compilación) que muest
 
 Todo el cómputo pesado (descarga de datos, entrenamiento, optimización y backtesting) lo hace **Python en GitHub Actions**, sin servidor propio, y publica **archivos JSON** dentro del mismo repositorio. La interfaz, alojada en **GitHub Pages**, **lee esos JSON** y calcula en el navegador solo lo que se indica en [Qué se ejecuta dónde](#qué-se-ejecuta-dónde-python-vs-javascript).
 
-Es una **línea base** reutilizable: la estructura, las convenciones y el contrato de datos están pensados para que otros equipos la copien, la personalicen y le agreguen módulos.
+Es una versión de investigación y demostración construida sobre una **línea base** reutilizable: la estructura, las convenciones y el contrato de datos permiten copiarla, personalizarla y agregarle módulos.
 
-## Demo y URLs
+## Qué agrega esta versión respecto de la línea base
 
-Base del sitio: `https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/`
+Esta versión parte de la [línea base Investing AI](https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base) y le agrega módulos de **minería de textos y de agrupamiento** que usan los mismos precios reales de Yahoo Finance. Las páginas que no existían en la línea base son:
 
 | Página | Qué muestra | URL |
 |---|---|---|
-| Dashboard (inicio) | Indicadores del mercado, velas y universo de 26 activos | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/index.html |
-| Detalle de activo | Precio, velas, qué dicen los modelos de un activo | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/activo.html?t=XLV |
-| Comparador | Hasta 5 activos en base 100 | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/comparador.html |
-| Watchlist y alertas | Seguimiento con alertas de precio o variación | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/watchlist.html |
-| Historial de órdenes | Órdenes simuladas, filtros y exportación CSV | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/ordenes.html |
-| Clasificación | 18 modelos: SUBE o BAJA, consenso, métricas | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/clasificacion.html |
-| Regresión | Pronóstico de precio a 30 sesiones | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/regresion.html |
-| Recomendaciones | Sugerencia educativa por activo (2 de 3 señales) | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/recomendaciones.html |
-| Optimizador | Markowitz, NSGA-II y NSGA-III | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/optimizador.html |
-| Portafolios | Tres niveles de riesgo con la razón de cada activo | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/portafolios.html |
-| Backtesting | Curvas de capital y caídas frente a SPY, QQQ, EPU y 1/N | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/backtesting.html |
-| Trading simulado | Órdenes simuladas con confirmación | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/trading.html |
-| Leaderboard | Liga ficticia con tu posición | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/leaderboard.html |
-| Perfil | Perfil de riesgo orientativo y datos locales | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/perfil.html |
-| Configuración | Idioma, zona horaria, formatos, auditoría i18n | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/configuracion.html |
-| Ayuda | Primeros pasos, atajos, voz, glosario | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/ayuda.html |
-| Acerca de | Qué es real y qué es sintético, modelos, tecnologías | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/acerca.html |
-| Página no encontrada | Salida para rutas desconocidas | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/404.html |
+| `clustering_activos.html` | Agrupa los activos según su correlación (clustering jerárquico) y lo compara con la agrupación por sector | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/clustering_activos.html |
+| `clustering_carteras.html` | Agrupa carteras con el botón «Enviar», con dendrograma, métricas de diversificación y reporte descargable | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/clustering_carteras.html |
+| `grafo_correlacion.html` | Red de correlación entre activos: nodos, aristas, comunidades y activo central | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/grafo_correlacion.html |
+| `interpretabilidad.html` | Qué variables pesan en el modelo y semáforo de confianza de la interpretación | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/interpretabilidad.html |
+| `series_tiempo.html` | Series de tiempo por activo (ARIMA y comparación con una referencia ingenua) | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/series_tiempo.html |
+| `noticias.html` | Noticias de varias fuentes por activo, con medida de calidad, cobertura y duplicados | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/noticias.html |
+| `sentimiento.html` | Comparación de motores de sentimiento sobre las mismas etiquetas | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/sentimiento.html |
+| `senal_texto.html` | Señal de texto (sentimiento de noticias y mensajes) y recomendación con cuatro señales | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/senal_texto.html |
+
+Todo lo demás (clasificación, regresión, optimización de carteras, backtesting, trading simulado, accesibilidad y 13 idiomas) funciona como en la línea base. Cada cifra que muestran las páginas nuevas sale de un JSON generado por Python; no hay números escritos a mano.
+
+## Actualización automática de esta versión
+
+Los precios y las noticias se actualizan solos con **GitHub Actions**: un archivo de texto con extensión `.yml` (en `.github/workflows/`) le dice a GitHub qué programa ejecutar, a qué hora y con qué permisos. No usa claves ni servidores propios: solo el permiso temporal que GitHub entrega a cada ejecución.
+
+| Flujo | Cuándo corre | Qué hace |
+|---|---|---|
+| **Actualizar datos reales** (`actualizar-datos.yml`) | Lunes a viernes 22:15 UTC (modo `diario`); segundo intento 03:45 UTC si el primero no tuvo éxito; domingos 06:00 UTC (modo `cortes`); y a pedido | Precios y noticias, 36 modelos, carteras y backtesting; además calcula en la misma corrida los módulos de texto, clustering, series de tiempo, grafo e interpretabilidad (`pipeline/tg15/`); valida y publica `data_real/` |
+| **QA** (`qa.yml`) | En cada push y pull request a `main` | Pruebas unitarias (Node y Python), validador de contrato, escaneo de secretos (Gitleaks) y pruebas E2E con accesibilidad (Playwright + axe) |
+
+Dos aclaraciones sobre los horarios:
+
+- GitHub puede **demorar** las ejecuciones programadas (a veces varias horas). Las horas indicadas son las pedidas, no una garantía.
+- Si Yahoo Finance aún no publica el cierre de la última sesión, la descarga **reintenta** con esperas de 30 s hasta 10 min y, si no se resuelve, no publica datos incompletos; el segundo intento de las 03:45 UTC lo vuelve a probar.
+
+Para ver si hubo una actualización reciente, revise la pestaña *Actions* del repositorio o la fecha de `data_real/meta.json`.
+
+## Uso como demostración de la investigación
+
+Esta versión sirve como **demostración en conferencias** de ideas de la investigación doctoral «Optimización de Modelos de Machine Learning para mejorar la rentabilidad de portafolios de inversiones bursátiles en Perú usando Inteligencia Artificial y Trading Algorítmico» (Universidad Nacional Mayor de San Marcos): clasificación de tendencia con 18 modelos, regresión de precios, optimización de carteras (Markowitz, NSGA-II y NSGA-III), backtesting con embargo y prueba fuera de muestra, comunicación honesta de la incertidumbre y noticias o texto como señal adicional con su referencia ingenua.
+
+Para presentarla:
+
+1. Abra la demo en https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/index.html?modo=real (datos reales de Yahoo Finance).
+2. Recorra Clasificación, Regresión, Optimizador, Portafolios y Backtesting con `?modo=real`.
+3. Muestre las páginas nuevas de la tabla anterior y la tarjeta que declara qué es real y qué es sintético.
+4. Aclare siempre que los resultados se publican **tal como salen**, que no hay validación prospectiva larga y que **no es asesoría de inversión**.
+
+Los resultados de la tesis no se reproducen aquí: este repositorio es un sistema de demostración, no la evidencia de la investigación.
+
+## Demo y URLs
+
+Base del sitio: `https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/`
+
+| Página | Qué muestra | URL |
+|---|---|---|
+| Dashboard (inicio) | Indicadores del mercado, velas y universo de 26 activos | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/index.html |
+| Detalle de activo | Precio, velas, qué dicen los modelos de un activo | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/activo.html?t=XLV |
+| Comparador | Hasta 5 activos en base 100 | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/comparador.html |
+| Watchlist y alertas | Seguimiento con alertas de precio o variación | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/watchlist.html |
+| Historial de órdenes | Órdenes simuladas, filtros y exportación CSV | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/ordenes.html |
+| Clasificación | 18 modelos: SUBE o BAJA, consenso, métricas | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/clasificacion.html |
+| Regresión | Pronóstico de precio a 30 sesiones | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/regresion.html |
+| Recomendaciones | Sugerencia educativa por activo (2 de 3 señales) | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/recomendaciones.html |
+| Optimizador | Markowitz, NSGA-II y NSGA-III | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/optimizador.html |
+| Portafolios | Tres niveles de riesgo con la razón de cada activo | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/portafolios.html |
+| Backtesting | Curvas de capital y caídas frente a SPY, QQQ, EPU y 1/N | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/backtesting.html |
+| Trading simulado | Órdenes simuladas con confirmación | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/trading.html |
+| Leaderboard | Liga ficticia con tu posición | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/leaderboard.html |
+| Perfil | Perfil de riesgo orientativo y datos locales | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/perfil.html |
+| Configuración | Idioma, zona horaria, formatos, auditoría i18n | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/configuracion.html |
+| Ayuda | Primeros pasos, atajos, voz, glosario | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/ayuda.html |
+| Acerca de | Qué es real y qué es sintético, modelos, tecnologías | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/acerca.html |
+| Página no encontrada | Salida para rutas desconocidas | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/404.html |
 
 **Vistas listas para presentar** (el estado de la vista vive en la URL):
 
 | Vista | URL |
 |---|---|
-| Datos reales de Yahoo, Dashboard | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/index.html?modo=real |
-| Datos reales, Clasificación | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/clasificacion.html?modo=real |
-| Datos reales, Regresión | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/regresion.html?modo=real |
-| Datos reales, Optimizador | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/optimizador.html?modo=real |
-| Datos reales, Backtesting del nivel Moderado | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/backtesting.html?modo=real&nivel=Moderado |
-| Datos reales, activo con rango personalizado | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/?modo=real&t=XLV&rango=3m&desde=2025-06-01&hasta=2026-11-18 |
-| Comparador con activos elegidos | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/comparador.html?activos=NVDA,AAPL |
-| Interfaz en inglés | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/index.html?lang=en-US |
+| Datos reales de Yahoo, Dashboard | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/index.html?modo=real |
+| Datos reales, Clasificación | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/clasificacion.html?modo=real |
+| Datos reales, Regresión | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/regresion.html?modo=real |
+| Datos reales, Optimizador | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/optimizador.html?modo=real |
+| Datos reales, Backtesting del nivel Moderado | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/backtesting.html?modo=real&nivel=Moderado |
+| Datos reales, activo con rango personalizado | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/?modo=real&t=XLV&rango=3m&desde=2025-06-01&hasta=2026-11-18 |
+| Comparador con activos elegidos | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/comparador.html?activos=NVDA,AAPL |
+| Interfaz en inglés | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/index.html?lang=en-US |
 
 Parámetros de URL: `modo` (`real` o `profesor`, este último es el identificador interno de **DataLab**), `lang` (cualquiera de los 13 idiomas), `t` (activo), `nivel` (`Conservador`, `Moderado`, `Agresivo`), `activos` y `periodo` (Comparador), `rango`, `desde` y `hasta` (rango de fechas).
 
@@ -93,14 +142,14 @@ Parámetros de URL: `modo` (`real` o `profesor`, este último es el identificado
 
 | Recurso | URL |
 |---|---|
-| Metadatos de los datos reales (fecha de corte, versiones, duración) | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/data_real/meta.json |
-| Pronósticos y modelos de clasificación (reales) | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/data_real/05_clasificadores_binarios.json |
-| Pronósticos y modelos de regresión (reales) | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/data_real/06_regresores_precio_30d.json |
-| Optimización (reales) | https://mbaernestocr-tech.github.io/w14-investing-ai-linea-base/data_real/07_optimizador_markowitz_nsga.json |
-| Repositorio | https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base |
-| Workflow de actualización de datos | https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/actualizar-datos.yml |
-| Workflow de pruebas (QA) | https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/qa.yml |
-| Ejecutar la actualización a mano | https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base/actions/workflows/actualizar-datos.yml (botón **Run workflow**) |
+| Metadatos de los datos reales (fecha de corte, versiones, duración) | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/data_real/meta.json |
+| Pronósticos y modelos de clasificación (reales) | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/data_real/05_clasificadores_binarios.json |
+| Pronósticos y modelos de regresión (reales) | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/data_real/06_regresores_precio_30d.json |
+| Optimización (reales) | https://mbaernestocr-tech.github.io/w15-investing-ai-extendido-d/data_real/07_optimizador_markowitz_nsga.json |
+| Repositorio | https://github.com/mbaernestocr-tech/w15-investing-ai-extendido-d |
+| Workflow de actualización de datos | https://github.com/mbaernestocr-tech/w15-investing-ai-extendido-d/actions/workflows/actualizar-datos.yml |
+| Workflow de pruebas (QA) | https://github.com/mbaernestocr-tech/w15-investing-ai-extendido-d/actions/workflows/qa.yml |
+| Ejecutar la actualización a mano | https://github.com/mbaernestocr-tech/w15-investing-ai-extendido-d/actions/workflows/actualizar-datos.yml (botón **Run workflow**) |
 
 ## Los dos modos de datos: DataLab y Reales · Yahoo
 
@@ -323,8 +372,8 @@ Cada módulo sigue el mismo patrón: `EIA.modulo({ id, cargar, pintar })`. Las f
 ### Ejecutar el sitio en local
 
 ```bash
-git clone https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base.git
-cd w14-investing-ai-linea-base
+git clone https://github.com/mbaernestocr-tech/w15-investing-ai-extendido-d.git
+cd w15-investing-ai-extendido-d
 python -m http.server 8000
 ```
 
@@ -397,8 +446,16 @@ El sitio apunta a **WCAG 2.2 AA**. El **Centro de accesibilidad** (`Alt+Shift+A`
 
 ## Origen, créditos y licencia
 
-Este repositorio es una copia independiente, administrada por separado, del sistema desarrollado por el **Equipo A** del curso de Interacción Humano-Computador (IHC 2026-II, FISI-UNMSM), a partir del material base de **Ernesto D. Cancho-Rodríguez**. Repositorio de referencia: https://github.com/JosMart04/EquipoA_ErnestoInvestingAI. Se conserva el historial de commits original.
+Este repositorio es una **versión independiente, administrada por separado**, del sistema desarrollado en el curso de Interacción Humano-Computador (IHC 2026-II, FISI-UNMSM) a partir de la guía paso a paso continua de las especificaciones del Mg. Ing. Ernesto D. Cancho-Rodríguez, y ampliado después en el curso de Minería de Datos (FISI80, 2026-II) con los módulos descritos arriba. Conserva el historial de cambios de la versión de origen.
+
+Referencias, de la más reciente a la más antigua:
+
+1. Esta versión (copia independiente, 18 de diciembre de 2026): https://github.com/mbaernestocr-tech/w15-investing-ai-extendido-d
+2. Repositorio de origen de la ampliación de Minería de Datos (17 de diciembre de 2026): https://github.com/FABROX-debug/tg15-investing-ai-grupo-d
+3. Línea base Investing AI v2 del docente (3 de diciembre de 2026): https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base
+4. Sistema de origen del curso de IHC (noviembre de 2026): https://github.com/JosMart04/EquipoA_ErnestoInvestingAI
+5. Material base S13 del docente (noviembre de 2026): https://github.com/mbaernestocr-tech/ernesto-investing-ai-base-s13
 
 El código se desarrolló con asistencia de IA (Claude Code y Codex), declarada en [`docs/ia/DECLARACION_USO_IA.md`](docs/ia/DECLARACION_USO_IA.md); los prompts literales están en [`PROMPTS_USADOS.md`](PROMPTS_USADOS.md).
 
-El código, los textos y los datos sintéticos del material base se distribuyen bajo [CC BY 4.0](LICENSE): conserva la licencia y la atribución al reutilizarlos. Los datos de Yahoo Finance de `data_real/` **no** se incluyen bajo esa licencia y se usan con fines educativos.
+El código, los textos y los datos sintéticos del material base se distribuyen bajo [CC BY 4.0](LICENSE): conserva la licencia y la atribución al reutilizarlos. Los datos de Yahoo Finance de `data_real/` **no** se incluyen bajo esa licencia y se usan con fines de investigación y demostración.

@@ -1,5 +1,5 @@
 // tools/pwa/generar_iconos.mjs — íconos y capturas de la PWA (Spec W14 G.5.5, T-127), generados en local desde el logo
-// propio del Equipo A (el mismo SVG de la barra superior: js/common.js, LOGO). Reproducible: no se descarga nada.
+// propio del sistema (el mismo SVG de la barra superior: js/common.js, LOGO). Reproducible: no se descarga nada.
 //   node tools/pwa/generar_iconos.mjs            → assets/app/icono-{192,512}.png, icono-maskable-{192,512}.png,
 //                                                   apple-touch-icon.png (180) y capturas ancha y angosta
 // Las capturas salen del sitio servido en local (Dashboard, Modo profesor, es-PE).

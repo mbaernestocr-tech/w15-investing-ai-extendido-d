@@ -1,6 +1,6 @@
 # Declaración de uso de IA (Spec W14 G.7.9)
 
-**Proyecto:** Ernesto Investing AI · IHC 2026-II · FISI-UNMSM · Equipo A.
+**Proyecto:** Ernesto Investing AI · IHC 2026-II · FISI-UNMSM.
 **Alcance:** todo el proyecto, con detalle de la versión final (Semana 14, desde el commit de partida `5619db6`).
 
 ## Qué herramientas se usaron

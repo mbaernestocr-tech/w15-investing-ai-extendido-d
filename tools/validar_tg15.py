@@ -1,4 +1,4 @@
-"""Validación de los siete archivos TG15 del Grupo D (solo en modo real). Lo llama tools/validar_contrato.py.
+"""Validación de los siete archivos TG15 del sistema (solo en modo real). Lo llama tools/validar_contrato.py.
 Cada misión agrega aquí sus reglas: si algo no cumple, se lanza ValueError y el pipeline NO publica."""
 import json
 from pathlib import Path

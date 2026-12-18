@@ -54,7 +54,7 @@ HTML = """<!doctype html>
 </main></body></html>
 """
 
-JS = """/* {titulo} ({id}.html) — TG15 Grupo D. Lee data_real/{json} (siempre datos reales del pipeline del grupo).
+JS = """/* {titulo} ({id}.html) — TG15. Lee data_real/{json} (siempre datos reales del pipeline del grupo).
    Estructura del módulo de referencia (js/clasificacion.js): modelo de vista puro + pintado + EIA.modulo. */
 (function (global) {{
   "use strict";
@@ -83,7 +83,7 @@ JS = """/* {titulo} ({id}.html) — TG15 Grupo D. Lee data_real/{json} (siempre 
 if __name__ == "__main__":
     tags = [i["tag"] for i in json.loads((RAIZ / "locales" / "index.json").read_text(encoding="utf-8"))["idiomas"]]
     textos = {
-        "tg15.aviso_educativo": {"es": "Módulo del Grupo D con datos reales del pipeline del grupo. Material educativo: no es asesoría de inversión.",
+        "tg15.aviso_educativo": {"es": "Módulo del sistema con datos reales del pipeline del grupo. Material educativo: no es asesoría de inversión.",
                                  "en": "Group D module with real data from the group's pipeline. Educational material: not investment advice."},
         "tg15.sin_datos": {"es": "Todavía no hay datos: falta {archivo} en data_real. Se genera en la próxima corrida del pipeline.",
                            "en": "No data yet: {archivo} is missing from data_real. It is generated in the next pipeline run."},

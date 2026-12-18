@@ -1,4 +1,4 @@
-"""TG15 Grupo D · Tema 9: clustering jerárquico y K-medias de los 26 activos.
+"""TG15 · Tema 9: clustering jerárquico y K-medias de los 26 activos.
 
 Referencia ingenua: la agrupación por sector. El modelo «la supera» si sus grupos separan mejor a los activos que se
 mueven juntos, medido con la silueta sobre la MISMA distancia de correlación. Si los grupos coinciden con los sectores

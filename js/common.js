@@ -1,5 +1,5 @@
 /* Ernesto Investing AI — núcleo compartido (js/common.js)
-   Base S13 del profesor (CC BY 4.0, Ernesto D. Cancho-Rodríguez), ampliada por el Equipo A (IHC 2026-II, FISI-UNMSM).
+   Base S13 del profesor (CC BY 4.0, Ernesto D. Cancho-Rodríguez), ampliada en esta versión (IHC 2026-II, FISI-UNMSM).
    ÚNICO núcleo del sitio: shell, navegación, tema, modo de datos, idioma, estado, capa de datos, formatos y componentes.
    Es un script clásico (sin módulos ES) en «formato dual»: en el navegador publica globales y en Node (pruebas
    unitarias) exporta con module.exports. La API está documentada en docs/plan/PLAN_IMPLEMENTACION.md §4. */
@@ -43,12 +43,12 @@
     ["mercado", [["index.html", "nav.dashboard", "dashboard", "dashboard"], ["activo.html", "nav.activo", "activo", "activo"], ["comparador.html", "nav.comparador", "comparador", "comparar"]]],
     ["vigilancia", [["watchlist.html", "nav.watchlist", "watchlist", "estrella"], ["ordenes.html", "nav.ordenes", "ordenes", "historial"]]],
     ["modelos", [["clasificacion.html", "nav.clasificacion", "clasificacion", "clasificacion", 1], ["regresion.html", "nav.regresion", "regresion", "regresion", 1],
-      // TG15 Grupo D: modelos del curso (Temas 9, 10, 11 y 14) desplegados como páginas nuevas
+      // TG15: modelos del curso (Temas 9, 10, 11 y 14) desplegados como páginas nuevas
       ["clustering_activos.html", "nav.clustering_activos", "clustering_activos", "portafolios", 1], ["series_tiempo.html", "nav.series_tiempo", "series_tiempo", "regresion", 1],
       ["grafo_correlacion.html", "nav.grafo_correlacion", "grafo_correlacion", "enlace", 1], ["interpretabilidad.html", "nav.interpretabilidad", "interpretabilidad", "ayuda", 1]]],
     // Bloque nuevo de la Spec W14 (G.4): sugerencias educativas a partir de los modelos, entre Modelos y Cartera
     ["recomendaciones", [["recomendaciones.html", "nav.recomendaciones", "recomendaciones", "recomendacion", 1]]],
-    // TG15 Grupo D: bloque de minería de textos (Misiones 1 y 2), entre Recomendaciones y Cartera
+    // TG15: bloque de minería de textos (Misiones 1 y 2), entre Recomendaciones y Cartera
     ["texto", [["noticias.html", "nav.noticias", "noticias", "info", 1], ["sentimiento.html", "nav.sentimiento", "sentimiento", "comparar", 1],
       ["senal_texto.html", "nav.senal_texto", "senal_texto", "recomendacion", 1]]],
     ["cartera", [["optimizador.html", "nav.optimizador", "optimizador", "optimizador", 1], ["portafolios.html", "nav.portafolios", "portafolios", "portafolios", 1],

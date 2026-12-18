@@ -1,4 +1,4 @@
-/* Series de tiempo (series_tiempo.html) — TG15 Grupo D, Tema 10. Lee data_real/15_series_tiempo.json.
+/* Series de tiempo (series_tiempo.html) — TG15, Tema 10. Lee data_real/15_series_tiempo.json.
    ARIMA por activo frente a la persistencia (referencia), con banda del 80 % y comparación con los modelos del Tema 12. */
 (function (global) {
   "use strict";

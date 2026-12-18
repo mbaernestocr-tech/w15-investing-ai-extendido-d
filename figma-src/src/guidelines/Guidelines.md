@@ -1,4 +1,4 @@
-# Guidelines — Ernesto Investing AI (mockups del Equipo A)
+# Guidelines — Ernesto Investing AI (mockups del sistema)
 
 These guidelines describe the design system used by these mockups. Any later change made with Figma Make prompts must follow them.
 

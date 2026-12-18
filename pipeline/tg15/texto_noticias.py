@@ -1,6 +1,6 @@
-"""TG15 Grupo D · Misión 1: noticias de varias fuentes y su calidad por activo (11_noticias_calidad.json).
+"""TG15 · Misión 1: noticias de varias fuentes y su calidad por activo (11_noticias_calidad.json).
 
-Lee la recolección más reciente del grupo en TG15/datos/ (la hace TG15/herramientas/recolectar_noticias_grupoD.py;
+Lee la recolección más reciente del grupo en TG15/datos/ (la hace TG15/herramientas/recolectar_noticias.py;
 recolectar en Actions todos los días repetiría consultas a fuentes que ya limitan la frecuencia).
   (a) fuente nueva: Mining.com RSS (y Nasdaq RSS, que no respondió); el registro guarda cada fuente que falla.
   (b) deduplicación de casi duplicados: coseno > 0,9 sobre TF-IDF SIN min_df, dentro de cada activo, comparada con la
@@ -60,8 +60,8 @@ def casi_duplicados(df):
 
 
 def generar(ctx):
-    crudos_csv = ultimo("*_noticias_crudas_grupoD.csv")
-    meta_json = ultimo("*_noticias_meta_grupoD.json")
+    crudos_csv = ultimo("*_noticias_crudas.csv")
+    meta_json = ultimo("*_noticias_meta.json")
     fecha_recoleccion = crudos_csv.name[:10]
     crudos = pd.read_csv(crudos_csv, encoding="utf-8-sig").fillna("")
     crudos = crudos[crudos["ticker"].isin(ACTIVOS_GRUPO) & (crudos["titulo"].str.len() > 0)].reset_index(drop=True)

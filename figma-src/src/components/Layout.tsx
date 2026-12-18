@@ -76,8 +76,8 @@ export function Pie() {
   return (
     <footer className="max-w-[86rem] mx-auto px-3 pb-8 text-sm text-mut">
       <p className="border-t border-bd pt-3">
-        {t("Mockups del Equipo A (IHC 2026-II, FISI-UNMSM). Datos de muestra tomados de los JSON sintéticos del profesor (CC BY 4.0, E. D. Cancho-Rodríguez). No son precios reales ni asesoría de inversión.",
-           "Team A mockups (HCI 2026-II, FISI-UNMSM). Sample data from the professor's synthetic JSON (CC BY 4.0, E. D. Cancho-Rodríguez). Not real prices nor investment advice.")}
+        {t("Mockups del proyecto (IHC 2026-II, FISI-UNMSM). Datos de muestra tomados de los JSON sintéticos del profesor (CC BY 4.0, E. D. Cancho-Rodríguez). No son precios reales ni asesoría de inversión.",
+           "Project mockups (HCI 2026-II, FISI-UNMSM). Sample data from the professor's synthetic JSON (CC BY 4.0, E. D. Cancho-Rodríguez). Not real prices nor investment advice.")}
       </p>
     </footer>
   );
@@ -151,8 +151,8 @@ export function Galeria() {
   return (
     <div>
       <h1 className="text-3xl font-bold mb-1"><LayoutGrid className="inline mr-2" aria-hidden />{t("Galería de pantallas", "Screen gallery")}</h1>
-      <p className="text-mut mt-0">{t("Prototipo navegable del sistema Ernesto Investing AI (Equipo A). Usa la barra superior para recorrer los 9 módulos; cambia tema, idioma y modo de datos; abre «Accesibilidad» para ver el centro de accesibilidad y el HUD de cámara.",
-        "Clickable prototype of Ernesto Investing AI (Team A). Use the top bar to visit the 9 modules; switch theme, language and data mode; open “Accessibility” for the accessibility center and camera HUD.")}</p>
+      <p className="text-mut mt-0">{t("Prototipo navegable del sistema Ernesto Investing AI (el sistema). Usa la barra superior para recorrer los 9 módulos; cambia tema, idioma y modo de datos; abre «Accesibilidad» para ver el centro de accesibilidad y el HUD de cámara.",
+        "Clickable prototype of Ernesto Investing AI. Use the top bar to visit the 9 modules; switch theme, language and data mode; open “Accessibility” for the accessibility center and camera HUD.")}</p>
       <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))]">
         {MODULOS.map((m, i) => (
           <a key={m.id} href={`#/${m.id}`} className="block bg-panel border border-bd rounded-[12px] p-4 no-underline text-fg hover:border-ac">

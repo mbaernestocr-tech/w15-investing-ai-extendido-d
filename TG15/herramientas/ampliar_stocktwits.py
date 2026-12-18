@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Adaptado de scripts/ampliar_stocktwits.py del repo mineria-textos-bursatil-dm-lab14 (E. Cancho-Rodríguez, CC BY 4.0) para los 10 activos del Grupo D.
+"""Adaptado de scripts/ampliar_stocktwits.py del repo mineria-textos-bursatil-dm-lab14 (E. Cancho-Rodríguez, CC BY 4.0) para los 10 activos del sistema.
 Amplía las etiquetas reales de StockTwits (Bullish/Bearish puestas por el autor) paginando hacia atrás: 4 páginas por activo.
 Salida: CSV con id, ticker, texto, etiqueta, fecha. Uso: python ampliar_stocktwits.py <carpeta_salida> <prefijo yy.mm.dd>"""
 import csv, html, json, sys, time, urllib.request
 import requests
 
 SALIDA, PREFIJO = sys.argv[1], sys.argv[2]
-UA = {"User-Agent": "Mozilla/5.0 (proyecto educativo Mineria de Datos, Grupo D; solo lectura)"}
+UA = {"User-Agent": "Mozilla/5.0 (proyecto educativo Mineria de Datos, el sistema; solo lectura)"}
 UNIV = ["BVN", "SCCO", "BHP", "FSM", "B", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL"]
 filas, vistos, errores = [], set(), []
 for tk in UNIV:
@@ -27,7 +27,7 @@ for tk in UNIV:
         except Exception as ex:
             errores.append((tk, pagina, str(ex)[:50])); break
         time.sleep(0.6)
-ruta = f"{SALIDA}/{PREFIJO}_stocktwits_grupoD.csv"
+ruta = f"{SALIDA}/{PREFIJO}_stocktwits.csv"
 with open(ruta, "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=["id", "ticker", "texto", "etiqueta", "fecha_utc"]); w.writeheader(); w.writerows(filas)
 etq = sum(1 for x in filas if x["etiqueta"])

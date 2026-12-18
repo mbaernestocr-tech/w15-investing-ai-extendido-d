@@ -1,4 +1,4 @@
-/* Comparación de motores de sentimiento (sentimiento.html) — TG15 Grupo D, Misión 2 (Guía 3). Lee el bloque «motores»
+/* Comparación de motores de sentimiento (sentimiento.html) — TG15, Misión 2 (Guía 3). Lee el bloque «motores»
    de data_real/12_senal_texto.json: cinco motores (el quinto, Twitter-RoBERTa, es del grupo) contra la etiqueta del autor
    en StockTwits, con cobertura, exactitud, exactitud balanceada, tiempo y la tasa base como referencia. */
 (function (global) {
