@@ -1885,7 +1885,7 @@
     "grupo_n": "Grupo {n}",
     "col_grupo": "Grupo",
     "col_n": "Activos",
-    "col_activos": "Integrantes",
+    "col_activos": "Activos del grupo",
     "metricas": "Silueta por K y acuerdo entre agrupaciones",
     "siluetas": "Silueta según el número de grupos",
     "ari_titulo": "Índice de Rand ajustado (ARI)",

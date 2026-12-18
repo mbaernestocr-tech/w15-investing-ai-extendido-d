@@ -63,7 +63,7 @@ La lista de integrantes se retiró de esta copia por privacidad; consta en el re
 | **CC-O** | Claude Code con **Opus 5.5** | Desde el martes 17-nov | Continúa la implementación del sitio siguiendo el plan de Fable |
 | **CX** | Codex con **GPT-6 Astra** ("Astra 6.0") | Toda la semana | Pipeline de datos reales en Python, pruebas y auditoría independientes, documentación, informe y video |
 | **OP** | Claude **Opus 5.5** en el chat de claude.ai (conector de Figma) | Toda la semana | Mockups de Figma Make e importación sin gastar créditos; consultas de coordinación |
-| **HUM** | Integrantes del equipo | Mié–vie | Pruebas en dispositivos reales y revisión (sección 13 y Anexo A) |
+| **HUM** | Personas de prueba | Mié–vie | Pruebas en dispositivos reales y revisión (sección 13 y Anexo A) |
 
 ## 1.4 Decisiones cerradas (no se reabren sin el coordinador)
 
