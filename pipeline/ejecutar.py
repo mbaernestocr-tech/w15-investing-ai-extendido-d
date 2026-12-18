@@ -77,9 +77,15 @@ def ejecutar(salida,corte=None,modo='completo',epocas=3):
     if modo in ['completo','cortes']:
         mensuales=panel.groupby(panel.index.to_period('M')).tail(1).index
         cortes=[str(f.date()) for f in mensuales if f.to_period('M')<panel.index[-1].to_period('M')][-12:]
+        # Modo cortes: se reutilizan los cortes ya publicados y completos; solo se generan los que faltan
+        # (generar los doce desde cero tarda más de cuatro horas en el servidor de GitHub).
+        reutilizados=[f for f in cortes if modo=='cortes' and all((salida/'cortes'/f/ARCHIVOS[n]).exists() for n in ['05','06','07','08']) and (salida/'cortes'/f/'auditoria.json').exists()]
+        for f in reutilizados:
+            shutil.copytree(salida/'cortes'/f,staging/'cortes'/f);print('CORTE REUTILIZADO '+f,flush=True)
+        pendientes=[f for f in cortes if f not in reutilizados]
         # Cortes independientes; dos procesos CPU, cuatro hilos por modelo.
         with ProcessPoolExecutor(max_workers=2) as pool:
-            trabajos={pool.submit(generar,u,datos,panel,fecha,epocas):fecha for fecha in cortes}
+            trabajos={pool.submit(generar,u,datos,panel,fecha,epocas):fecha for fecha in pendientes}
             for trabajo in as_completed(trabajos):
                 fecha=trabajos[trabajo];hist,ha=trabajo.result()
                 for n in ['05','06','07','08']:escribir(staging/'cortes'/fecha/ARCHIVOS[n],hist[n])
