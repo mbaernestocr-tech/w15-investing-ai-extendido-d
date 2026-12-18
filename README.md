@@ -453,7 +453,7 @@ Referencias, de la más reciente a la más antigua:
 1. Esta versión (copia independiente, 18 de diciembre de 2026): https://github.com/mbaernestocr-tech/w15-investing-ai-extendido-d
 2. Repositorio de origen de la ampliación de Minería de Datos (17 de diciembre de 2026): https://github.com/FABROX-debug/tg15-investing-ai-grupo-d
 3. Línea base Investing AI v2 del docente (3 de diciembre de 2026): https://github.com/mbaernestocr-tech/w14-investing-ai-linea-base
-4. Sistema de origen del curso de IHC (noviembre de 2026): https://github.com/JosMart04/EquipoA_ErnestoInvestingAI
+4. Sistema de origen del curso de IHC (noviembre de 2026): repositorio original del equipo (su dirección se retiró de esta copia por privacidad).
 5. Material base S13 del docente (noviembre de 2026): https://github.com/mbaernestocr-tech/ernesto-investing-ai-base-s13
 
 El código se desarrolló con asistencia de IA (Claude Code y Codex), declarada en [`docs/ia/DECLARACION_USO_IA.md`](docs/ia/DECLARACION_USO_IA.md); los prompts literales están en [`PROMPTS_USADOS.md`](PROMPTS_USADOS.md).

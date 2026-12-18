@@ -2,7 +2,7 @@
    La orientación de la cabeza (giro e inclinación) mueve el puntero; el clic es por permanencia (la hace puntero.js),
    por parpadeo largo o por boca abierta. Sin calibrar usa ganancias por defecto («Recorrido de la cabeza» e «Invertir»);
    con la calibración de 5 puntos (T-28, la interfaz está en camara.js) usa el ajuste afín guardado en eia_a11y.
-   Josué lo probó con la webcam de su laptop el 17-nov: funciona. El ajuste fino con el iris no se hizo.
+   El coordinador lo probó con la webcam de su laptop el 17-nov: funciona. El ajuste fino con el iris no se hizo.
    El guion simulado usa el rango por defecto (18°).
    Requiere js/lib/senales.js y bus-entrada.js. Lo carga camara.js. */
 (function (global) {

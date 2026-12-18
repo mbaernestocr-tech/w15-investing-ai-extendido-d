@@ -13,7 +13,7 @@ Cómo está internacionalizado **Ernesto Investing AI** (Lab 13 y Spec del traba
   - el idioma del reconocimiento de voz y la palabra «borrador» en ese idioma;
   - la completitud, que calcula `tools/i18n/revisar.mjs`.
 - **Respaldo:** si a un idioma le falta una clave, se usa la de **es-PE** y se avisa en la consola. `⟦clave⟧` solo aparece si tampoco existe en es-PE. Así funciona el quechua parcial.
-- **Sin autodetección:** el sitio abre siempre en es-PE (decisión de Josué). El idioma se elige en la barra o en Configuración, o con `?lang=<etiqueta>`, y se guarda en `localStorage` (`eia_lang`).
+- **Sin autodetección:** el sitio abre siempre en es-PE (decisión del coordinador). El idioma se elige en la barra o en Configuración, o con `?lang=<etiqueta>`, y se guarda en `localStorage` (`eia_lang`).
 
 **Agregar un idioma:**
 1. Crea `locales/<tag>.json` con las mismas claves que `es-PE.json` (o una parte, si es parcial).

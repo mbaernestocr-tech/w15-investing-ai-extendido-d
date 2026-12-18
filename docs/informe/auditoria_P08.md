@@ -20,7 +20,7 @@ CC debe reproducir H-01 primero, corregir sus rutas y devolver evidencia antes d
 
 ## Validación automática y alcance
 
-La CI de la resolución `4c62ca3` pasa pruebas, secretos y 228 E2E/axe: [ejecución 44224229714](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/actions/runs/44224229714). PR #23 corrige el contraste #21; se comprobó con las mismas reglas axe y sin exclusiones. El commit de entrega de esta auditoría vuelve a ejecutar CI con los 244 casos; consultar su check exacto en [PR #22](https://github.com/JosMart04/EquipoA_ErnestoInvestingAI/pull/22/checks).
+La CI de la resolución `4c62ca3` pasa pruebas, secretos y 228 E2E/axe: ejecución 44224229714. PR #23 corrige el contraste #21; se comprobó con las mismas reglas axe y sin exclusiones. El commit de entrega de esta auditoría vuelve a ejecutar CI con los 244 casos; consultar su check exacto en PR #22.
 
 [QA-P08-resumen.json](QA-P08-resumen.json) conserva resultados y consola. Los 316 mensajes de consola del bloque completo se limitan a 288 errores HTTP 404 deliberados de las pruebas parciales y 28 mensajes de MediaPipe/WebGL durante cámara falsa (incluidos cuatro `INFO: Created TensorFlow Lite XNNPACK delegate for CPU.` emitidos por stderr). No hay mensajes de consola en los demás casos ni excepciones JS no controladas. No se ocultan estos mensajes para afirmar «consola vacía» de toda la suite. Axe también conserva resultados incompletos; un cero en violaciones no acredita las comprobaciones que requieren juicio humano.
 
@@ -64,12 +64,12 @@ Capturas verificadas de la reproducción: [H-01](../capturas/p08/regresion-corte
 
 ## Evidencia humana recibida
 
-**Reporte humano, no prueba realizada por CX:** Josué confirmó en Pages con la webcam de su laptop la calibración de cinco puntos y la V de dos dedos; CC también registra cabeza/manos continuas, sonido y voz. Fuente precisa: **MSG-20261117-1957**, commit `6706dff`, integrado por PR #27; el mensaje recibido cita **1956**, pero el identificador que existe en la bitácora es 1957. Se cita así sin modificar el historial. Esto aporta evidencia humana para esas funciones y ese entorno; no valida todos los dispositivos, usuarios o lectores de pantalla ni los nuevos hallazgos H-01…H-03.
+**Reporte humano, no prueba realizada por CX:** El coordinador confirmó en Pages con la webcam de su laptop la calibración de cinco puntos y la V de dos dedos; CC también registra cabeza/manos continuas, sonido y voz. Fuente precisa: **MSG-20261117-1957**, commit `6706dff`, integrado por PR #27; el mensaje recibido cita **1956**, pero el identificador que existe en la bitácora es 1957. Se cita así sin modificar el historial. Esto aporta evidencia humana para esas funciones y ese entorno; no valida todos los dispositivos, usuarios o lectores de pantalla ni los nuevos hallazgos H-01…H-03.
 
 ## No verificable
 
 - Compatibilidad efectiva con NVDA, Narrador, TalkBack y experiencia con interruptor físico: no hay ejecución humana registrada. Axe no evalúa por sí solo la experiencia ni todo WCAG 2.2 AA.
-- Accesibilidad perceptiva de cada elemento pintado en canvas, audición de todos los tonos, precisión de la mirada, fatiga y tasa de errores en otras personas/dispositivos. La validación de Josué tiene el alcance descrito arriba.
+- Accesibilidad perceptiva de cada elemento pintado en canvas, audición de todos los tonos, precisión de la mirada, fatiga y tasa de errores en otras personas/dispositivos. La validación del coordinador tiene el alcance descrito arriba.
 - Aprobación del profesor a la discrepancia literal R-REG-09. No consta; C-01 es acuerdo interno.
 - Origen histórico de cada operación del generador sintético del profesor: reproducir Markowitz no permite reconstruir las tres carteras sintéticas de `09` sin su método completo.
 - Operación de Pages con los datos de PR #22 y primera ejecución programada del bot después del merge. Las pruebas locales no sustituyen una comprobación del despliegue. El cron ya tiene autorización explícita y no necesita una segunda autorización.

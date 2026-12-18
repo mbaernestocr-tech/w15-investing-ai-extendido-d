@@ -503,7 +503,7 @@
     return EIA.IDIOMAS.find(t => t.split("-")[0].toLowerCase() === base) || null;
   }
   EIA.normalizarIdioma = normalizarIdioma;
-  /** Sin autodetección (decisión de Josué): ?lang= o la elección guardada; si no, es-PE. */
+  /** Sin autodetección (decisión del coordinador): ?lang= o la elección guardada; si no, es-PE. */
   EIA.idioma = function () {
     if (_idioma) return _idioma;
     _idioma = normalizarIdioma(parametros().get("lang")) || normalizarIdioma(EIA.estado.get("eia_lang")) || EIA.fuente();
@@ -2282,7 +2282,7 @@ ${cierre || actualizado ? `<p class="pie-cierre">${esc([cierre, actualizado].fil
       cfg = {id, titulo, alto, opciones(colores), tabla(), resumen(), sonido(), explorar}
       sonido() → {series:[{nombre, valores, etiquetas, formato(v), tipo:"tiempo"|"categorias", indice, tip(i, instancia)}], inicial}
       explorar: false cuando el módulo ya trae su propia navegación con teclado sobre el lienzo (Optimizador).
-      El botón «♪ Escuchar» está oculto por decisión de Josué (19-nov): la serie se sigue escuchando con la tecla S
+      El botón «♪ Escuchar» está oculto por decisión del coordinador (19-nov): la serie se sigue escuchando con la tecla S
       sobre el gráfico enfocado y con el comando de voz «escuchar gráfico», que pulsan ese botón oculto. */
   EIA.ui.grafico = function (destino, cfg) {
     const t = EIA.t, id = cfg.id || "graf-" + (++_uid);

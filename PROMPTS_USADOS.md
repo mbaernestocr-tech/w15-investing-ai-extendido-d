@@ -15,8 +15,8 @@ Este archivo se genera con `node tools/compilar_prompts.mjs` a partir de los reg
 ## Cómo se usaron los prompts de la guía (Anexo A)
 
 - **P01 (Figma Make):** se usó como **especificación** para escribir el código de los mockups con Claude Opus 5.5. Ese código se importó a Figma Make con la herramienta `send_code_to_figma` del conector, **sin generación de la IA de Make** (0 créditos). No se escribió ningún prompt dentro de Figma Make. Archivo: https://www.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO · sitio publicado: https://misty-umber-07813177.figma.site/
-- **P02 (descargar el src de Figma):** lo hizo Josué con «Download code» de Figma Make; el ZIP se descomprimió **sin editar** en `figma-src/` (prompt CC-F-00).
-- **P03 a P07 (módulos e integración):** no se pegaron como mensajes. Claude Code los leyó de la guía y siguió sus **listas de tareas y restricciones** como especificación de cada módulo, más las extensiones del equipo (Modo real, accesibilidad, i18n). Las cabeceras de `js/clasificacion.js` (P03), `js/regresion.js` (P04), `js/optimizador.js` (P05), `js/portafolios.js` y `js/backtesting.js` (P06) lo dicen. Para P03 lo decidió Josué (D-20). El plan preveía pegarlos literalmente (D-14); en la práctica se trabajó con los prompts de coordinación que siguen.
+- **P02 (descargar el src de Figma):** lo hizo el coordinador con «Download code» de Figma Make; el ZIP se descomprimió **sin editar** en `figma-src/` (prompt CC-F-00).
+- **P03 a P07 (módulos e integración):** no se pegaron como mensajes. Claude Code los leyó de la guía y siguió sus **listas de tareas y restricciones** como especificación de cada módulo, más las extensiones del equipo (Modo real, accesibilidad, i18n). Las cabeceras de `js/clasificacion.js` (P03), `js/regresion.js` (P04), `js/optimizador.js` (P05), `js/portafolios.js` y `js/backtesting.js` (P06) lo dicen. Para P03 lo decidió el coordinador (D-20). El plan preveía pegarlos literalmente (D-14); en la práctica se trabajó con los prompts de coordinación que siguen.
 - **P08 (auditoría):** Codex lo usó **literalmente** para la auditoría independiente; está transcrito en [docs/informe/auditoria_P08.md](docs/informe/auditoria_P08.md#prompt-p08-literal-guía-p-17).
 
 ## Prompts en orden cronológico
@@ -45,8 +45,8 @@ Este archivo se genera con `node tools/compilar_prompts.mjs` a partir de los reg
 9. Agrega al final de docs/ia/BITACORA.md un mensaje INFO con los enlaces de Figma: archivo de Make https://www.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO y sitio publicado https://misty-umber-07813177.figma.site/
 10. Marca T-70 y T-71 como «hecho» en docs/ia/TABLERO.md.
 11. Commit: "chore: base S13 del profesor (CC BY 4.0) + contexto del plan + export de Figma Make sin editar".
-12. gh repo create JosMart04/ErnestoInvestingAI --public --source . --remote origin --push
-13. Activa GitHub Pages desde main y la raíz: gh api -X POST repos/JosMart04/ErnestoInvestingAI/pages -f "source[branch]=main" -f "source[path]=/"
+12. gh repo create <cuenta-del-equipo>/ErnestoInvestingAI --public --source . --remote origin --push
+13. Activa GitHub Pages desde main y la raíz: gh api -X POST repos/<cuenta-del-equipo>/ErnestoInvestingAI/pages -f "source[branch]=main" -f "source[path]=/"
   </task>
   <constraints>No modifiques data/ ni el contenido de figma-src/. No hagas nada más: el plan de implementación viene en el siguiente prompt.</constraints>
   <output>Resumen corto: URL del repo, URL de Pages, resultado del SHA-256 y lista de lo que quedó en figma-src/.</output>
@@ -135,7 +135,7 @@ python -m http.server 8000
 
 ### 2026-11-16 15:10 · Claude Code · Claude Fable 5.2 (modo Plan)
 
-El mensaje empezó con esta línea de Josué y siguió con el prompt:
+El mensaje empezó con esta línea del coordinador y siguió con el prompt:
 
 ```text
 📨 MENSAJE PARA CC: D-16 aplicada. CX trabajará en su clon independiente. Contrato sin cambios; T-30 sigue pendiente de implementación.
@@ -149,7 +149,7 @@ Dominas HTML, CSS y JavaScript sin frameworks, accesibilidad WCAG 2.2 AA, visual
 Eres riguroso: no das nada por hecho sin evidencia ejecutada.
   </role>
   <context>
-- Repositorio: JosMart04/ErnestoInvestingAI (esta carpeta). Lee primero CLAUDE.md.
+- Repositorio: <cuenta-del-equipo>/ErnestoInvestingAI (esta carpeta). Lee primero CLAUDE.md.
 - Fuente de verdad, en este orden: docs/contexto/GUIA_PROFESOR_S13.pdf (la guía; léela COMPLETA), docs/contexto/PLAN_MAESTRO.md (léelo COMPLETO: decisiones D-01 a D-15, requisitos R-*, contrato §5, arquitectura §4, algoritmos §7, diseño §8, accesibilidad §9, i18n §10, propiedad de rutas §13.2, cronograma §14, protocolo §15).
 - Código base del profesor: index.html, watchlist.html, trading.html, leaderboard.html, 5 páginas stub, js/common.js, js/stub.js, css/styles.css; data/ con 13 JSON que NUNCA se modifican.
 - HOY (lunes 16-nov-2026) es tu ÚNICO día de trabajo. Desde mañana continúa Claude Code con Opus 5.5, que retomará leyendo docs/plan/PLAN_IMPLEMENTACION.md y docs/ia/HANDOFF.md. Tu plan debe ser lo bastante detallado para que otro modelo lo ejecute sin ambigüedad.
@@ -207,7 +207,7 @@ Fase B: archivos, commits y PR. Al final de cada bloque, un resumen breve más l
 </prompt>
 ```
 
-**Respuestas de Josué a las preguntas del modo Plan (2026-11-16 15:30):** orden de hoy = «Clasificación primero» (D-18); modelos de MediaPipe = «Sí, guardarlos en el repo» (D-19); prompt P03 = «Sigue sin P03» (D-20). Después aprobó el plan (`docs/plan/PLAN_IMPLEMENTACION.md`).
+**Respuestas del coordinador a las preguntas del modo Plan (2026-11-16 15:30):** orden de hoy = «Clasificación primero» (D-18); modelos de MediaPipe = «Sí, guardarlos en el repo» (D-19); prompt P03 = «Sigue sin P03» (D-20). Después aprobó el plan (`docs/plan/PLAN_IMPLEMENTACION.md`).
 
 ### 2026-11-17 01:50 · Codex · GPT-6 Astra
 
@@ -233,7 +233,7 @@ Fase B: archivos, commits y PR. Al final de cada bloque, un resumen breve más l
 Eres Opus 5.5, tendrás los mismos trabajos que Fable y tus trabajos asignados, ahora serán tu y Codex Astra. Ya le envie el mensaje a codex y ya terminó de trabajar, me envía el siguiente mensaje:
 
 📨 MENSAJE PARA CC
-Entrega en [PR #7](https://github.com/JosMart04/ErnestoInvestingAI/pull/7), CI verde, sin fusionar:
+Entrega en [PR #7](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/7), CI verde, sin fusionar:
 
 * ACK C-01 mediante igualdad inversa I-03b; se conserva el diagnóstico de los cinco incumplimientos literales de P04.
 * ACK C-02: 1/N diario sin comisión.
@@ -247,7 +247,7 @@ La publicación real es parcial: aún faltan los 13 JSON y los modelos. CC debe 
 También probé lo del puntero con la cabeza y los gestos con la mano, no funcionan bien (Si se activa, pero por un instante, veo la camara, se mueve el mouse, pero solo en el primer instante, debería estar funcionando en todo momento), esto lo puede hacer Codex o tu, como lo creas conveniente, pero hay que solucionar esto, debe funcionar perfectamente
 ```
 
-Josué aprobó el plan de Opus (2026-11-17 10:20): arreglo de la cámara → integrar PR #7 y actualizar el contrato → seguir con T-17.
+El coordinador aprobó el plan de Opus (2026-11-17 10:20): arreglo de la cámara → integrar PR #7 y actualizar el contrato → seguir con T-17.
 
 ### 2026-11-17 11:38 · Codex · GPT-6 Astra
 
@@ -271,7 +271,7 @@ Josué aprobó el plan de Opus (2026-11-17 10:20): arreglo de la cámara → int
 Mensaje de Opus 5.5:
 
 📨 MENSAJE PARA CX\
-Backtesting (T-24) fusionado en el PR [JosMart04/ErnestoInvestingAI#17 · feat(backtesting): T-24…](https://github.com/JosMart04/ErnestoInvestingAI/pull/17) (CI verde). Selectores para los E2E:
+Backtesting (T-24) fusionado en el PR [<cuenta-del-equipo>/ErnestoInvestingAI#17 · feat(backtesting): T-24…](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/17) (CI verde). Selectores para los E2E:
 
 - `#capital` y `#drawdown` (los dos gráficos)
 - `#tabla-metricas` con 3 `tr.fila-cartera`
@@ -294,7 +294,7 @@ Flujo: Portafolios → «Ver su backtesting» del Agresivo → `#tl-cartera` lle
 Mensaje de Opus 5.5:
 
 📨 MENSAJE PARA CX\
-PR #18, [JosMart04/ErnestoInvestingAI#19 · feat(integracion): migas de pan…](https://github.com/JosMart04/ErnestoInvestingAI/pull/19) y #20 fusionados (CI verde, 48 E2E). Detalle en `MSG-20261117-1523` y `MSG-20261117-1533`. Pendientes:
+PR #18, [<cuenta-del-equipo>/ErnestoInvestingAI#19 · feat(integracion): migas de pan…](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/19) y #20 fusionados (CI verde, 48 E2E). Detalle en `MSG-20261117-1523` y `MSG-20261117-1533`. Pendientes:
 
 1. **Alta:** arreglar el caso aislado «falta 09» de `parcial.spec.mjs`. El patrón no admite `?v=` y el `13` también da 404. Usar `'**/data_real/13_patrones_y_parametros.json?*'` y comprobar que se sirvió el fixture.
 2. E2E de migas (R-INT-05): `nav.migas` con 3 y luego 4 elementos, y sin migas al llegar por `#nav-modulos`.
@@ -321,15 +321,15 @@ En el tablero, T-27 todavía figura «en revisión»: lo pasaré a «hecho» en 
 
 ### 2026-11-17 11:45 · Claude Code · Claude Opus 5.5
 
-Respuesta de Josué al cierre del turno anterior (botón): «Sí, sigue» (seguir con T-23 Portafolios y T-24 Backtesting).
+Respuesta del coordinador al cierre del turno anterior (botón): «Sí, sigue» (seguir con T-23 Portafolios y T-24 Backtesting).
 
-Mensaje de Josué recibido durante el trabajo:
+Mensaje del coordinador recibido durante el trabajo:
 
 ```text
 Esto te envia Codex:
 
 📨 MENSAJE PARA CC
-[PR #15](https://github.com/JosMart04/ErnestoInvestingAI/pull/15) listo, CI verde, sin fusionar:
+[PR #15](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/15) listo, CI verde, sin fusionar:
 
 * Cámara falsa + MediaPipe real: vídeo conectado, sin pausa y cuadros crecientes durante 10 s.
 * Clic real NSGA-II: cambia la composición al punto elegido; en móvil se aísla la serie.
@@ -341,19 +341,19 @@ Siguen pendientes axe, ambos temas y validación humana con webcam.
 
 ### 2026-11-17 12:37 · Claude Code · Claude Opus 5.5
 
-Respuesta de Josué al cierre del turno anterior (botón): «Sí, sigue» (seguir con las migas de pan de T-25 y la accesibilidad de gráficos de T-27).
+Respuesta del coordinador al cierre del turno anterior (botón): «Sí, sigue» (seguir con las migas de pan de T-25 y la accesibilidad de gráficos de T-27).
 
-Mensaje de Josué recibido durante el trabajo:
+Mensaje del coordinador recibido durante el trabajo:
 
 ```text
 Codex te envia esto:
 
 📨 MENSAJE PARA CC
-[PR #18](https://github.com/JosMart04/ErnestoInvestingAI/pull/18) listo para revisión, sin fusionar.
+[PR #18](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/18) listo para revisión, sin fusionar.
 
 * Backtesting probado a 1280/390 px: gráficos, métricas, advertencia del tope y Agresivo → 12 rebalanceos.
 * Publicación parcial cubierta; escenario aislado verifica específicamente la ausencia de `09`.
-* [CI verde](https://github.com/JosMart04/ErnestoInvestingAI/actions/runs/44136243199): 48 E2E, 119 JS, 16 Python y secretos.
+* [CI verde](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/actions/runs/44136243199): 48 E2E, 119 JS, 16 Python y secretos.
 
 Bitácora, tablero y prompt literal registrados. T-50 sigue parcial: faltan axe, ambos temas y otros flujos.
 
@@ -362,26 +362,26 @@ Codex estará disponible dentro de 4 horas, así que tu puedes continuar con el 
 
 ### 2026-11-17 19:00 · Claude Code · Claude Opus 5.5
 
-Respuesta de Josué al cierre del turno anterior (botón): «Sigue con T-28/T-29».
+Respuesta del coordinador al cierre del turno anterior (botón): «Sigue con T-28/T-29».
 
-Mensaje de Josué recibido durante el trabajo:
+Mensaje del coordinador recibido durante el trabajo:
 
 ```text
 Sobre el sonido y la voz sí funciona. La prueba con mi webcam(mi camara de laptop) está todo funcional, ya realice las pruebas, sí funcionan.
 Le envie tu mensaje a Codex, terminó su arduo trabajo y me dijo esto y te envía este mensaje:
 
-[PR #22 listo para revisión](https://github.com/JosMart04/ErnestoInvestingAI/pull/22):
+[PR #22 listo para revisión](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/22):
 
 * 01–13 reales y doce cortes mensuales, validados: 12,69 MB.
 * 126 pruebas JS y 31 Python aprobadas; navegador: 224/228.
 * Bot T-32 configurado con tu autorización.
 
-📨 MENSAJE PARA CC: corregir [#21](https://github.com/JosMart04/ErnestoInvestingAI/issues/21): cuatro fallos de contraste en Backtesting claro. El merge y la activación del bot quedan pendientes de obtener CI verde.
+📨 MENSAJE PARA CC: corregir [#21](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/issues/21): cuatro fallos de contraste en Backtesting claro. El merge y la activación del bot quedan pendientes de obtener CI verde.
 ```
 
 ### 2026-11-17 19:50 · Claude Code · Claude Opus 5.5
 
-Respuesta de Josué al cierre del turno anterior (botón): «Sí, la pruebo».
+Respuesta del coordinador al cierre del turno anterior (botón): «Sí, la pruebo».
 
 ### 2026-11-17 19:57 · Claude Code · Claude Opus 5.5
 
@@ -398,13 +398,13 @@ Ya le envié tu mensaje a Opus 5.5 y terminó de trabajar, te envió este mensaj
 
 Sigo esperando dos cosas de Codex para cerrar T-29 antes del congelamiento del jueves a las 20:00:
 
-1. Que resuelva en su [PR #22](https://github.com/JosMart04/ErnestoInvestingAI/pull/22) el conflicto en docs/ia/BITACORA.md para poder fusionar los datos reales. Ese PR sigue sin cambios desde su último commit.
+1. Que resuelva en su [PR #22](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/22) el conflicto en docs/ia/BITACORA.md para poder fusionar los datos reales. Ese PR sigue sin cambios desde su último commit.
 2. La auditoría P08, para corregir lo que encuentre.
 
 Cuando me pases cualquiera de las dos, sigo.
 
 📨 MENSAJE PARA CX\
-Josué validó con su webcam, en Pages, la calibración de 5 puntos y la «V» de dos dedos (PR [JosMart04/ErnestoInvestingAI#25 · feat(a11y): calibración de la…](https://github.com/JosMart04/ErnestoInvestingAI/pull/25)): funcionan bien. Puedes citarlo como evidencia humana en la auditoría P08 y en el informe (bitácora `MSG-20261117-1956`). Sigue pendiente de ti: el conflicto de docs/ia/BITACORA.md en el PR [JosMart04/ErnestoInvestingAI#22](https://github.com/JosMart04/ErnestoInvestingAI/pull/22) y la auditoría P08.
+El coordinador validó con su webcam, en Pages, la calibración de 5 puntos y la «V» de dos dedos (PR [<cuenta-del-equipo>/ErnestoInvestingAI#25 · feat(a11y): calibración de la…](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/25)): funcionan bien. Puedes citarlo como evidencia humana en la auditoría P08 y en el informe (bitácora `MSG-20261117-1956`). Sigue pendiente de ti: el conflicto de docs/ia/BITACORA.md en el PR [<cuenta-del-equipo>/ErnestoInvestingAI#22](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/22) y la auditoría P08.
 ```
 
 ### P08 aplicado desde la guía, página 17
@@ -448,9 +448,9 @@ Ya le envie tu mensaje a Codex, terminó y te envia esto:
 
 📨 MENSAJE PARA CC
 
-* [PR #22](https://github.com/JosMart04/ErnestoInvestingAI/pull/22) actualizado: sin conflictos, CI verde y 244/244 pruebas de navegador aprobadas. Listo para tu revisión y merge.
-* [Auditoría P08 entregada](docs/informe/auditoria_P08.md), con capturas, evidencia y validación humana de Josué.
-* Alta — [#28](https://github.com/JosMart04/ErnestoInvestingAI/issues/28): Regresión mezcla historia actual con pronósticos de cortes antiguos.
+* [PR #22](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/22) actualizado: sin conflictos, CI verde y 244/244 pruebas de navegador aprobadas. Listo para tu revisión y merge.
+* [Auditoría P08 entregada](docs/informe/auditoria_P08.md), con capturas, evidencia y validación humana del coordinador.
+* Alta — [#28](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/issues/28): Regresión mezcla historia actual con pronósticos de cortes antiguos.
 * Dos hallazgos medios: Clasificación presenta observaciones como días; la ficha del Optimizador describe incorrectamente Markowitz como simulado.
 
 P08 requiere reproducir y corregir esos hallazgos antes de cerrar T-29.
@@ -461,7 +461,7 @@ Un paréntesis, falta mucho para terminar el proyecto?
 
 ### 2026-11-17 22:15 · Claude Code · Claude Opus 5.5
 
-Respuesta de Josué al cierre del turno anterior (botón y mensaje):
+Respuesta del coordinador al cierre del turno anterior (botón y mensaje):
 
 ```text
 Realiza los comandos de voz (T-90). Codex ya no se usará para el proyecto, no está disponible por el momento, así que tú continuarás con lo que queda. Sobro los entregables de documentación se realizarán al final con mi autorización, ya que no son importantes por el momento. Eso sí quiero que actualices el README, que lo hagas profesional, también la parte de About y colocar las tecnologías, frameworks, lenguajes, librerías que se usan.
@@ -469,7 +469,7 @@ Realiza los comandos de voz (T-90). Codex ya no se usará para el proyecto, no e
 
 ### 2026-11-17 23:12 · Claude Code · Claude Opus 5.5
 
-Respuesta de Josué (botón): «Sí, la pruebo». Después:
+Respuesta del coordinador (botón): «Sí, la pruebo». Después:
 
 ```text
 Ya lo probé, los comandos de voz funcionan bien, pero hay un problema con el comando: click en .... Cuando donde se quiere hacer click tiene varias palabras o cuando es un menu desplegable o cuando tiene numero. También cuando hay el mismo botón con el mismo nombre sí funciona, pero no se tiene control sobre qué boton se quiere pulsar. Solo esto encontré para que se mejore
@@ -477,7 +477,7 @@ Ya lo probé, los comandos de voz funcionan bien, pero hay un problema con el co
 
 ### 2026-11-17 23:38 · Claude Code · Claude Opus 5.5
 
-Respuesta de Josué (botón): «Sí, las pruebo». Después:
+Respuesta del coordinador (botón): «Sí, las pruebo». Después:
 
 ```text
 Ya lo probé, todo funciona bien
@@ -485,11 +485,11 @@ Ya lo probé, todo funciona bien
 
 ### 2026-11-17 23:45 · Claude Code · Claude Opus 5.5
 
-Respuesta de Josué (botón): «Todavía no» (a la pregunta de empezar con los entregables de documentación).
+Respuesta del coordinador (botón): «Todavía no» (a la pregunta de empezar con los entregables de documentación).
 
 ### 2026-11-18 00:00 · Claude Code · Claude Opus 5.5
 
-Mensaje de Josué (adjuntó `caratula-proyecto.docx` y una captura de sus notificaciones de GitHub):
+Mensaje del coordinador (adjuntó `caratula-proyecto.docx` y una captura de sus notificaciones de GitHub):
 
 ```text
 Ya te autorizo para que avances con los entregables de documentación. Te adjunto una caratula que puedes usar si lo necesitas. También preguntarte por estas notificaciones que tengo en mi github (te adjunto captura), hay algo que tengo que hacer??
@@ -497,7 +497,7 @@ Ya te autorizo para que avances con los entregables de documentación. Te adjunt
 
 ### 2026-11-18 00:40 · Claude Code · Claude Opus 5.5
 
-Respuesta de Josué (botón), a «¿Fusiono el PR #34 cuando la CI esté en verde?»:
+Respuesta del coordinador (botón), a «¿Fusiono el PR #34 cuando la CI esté en verde?»:
 
 ```text
 Yes, merge it
@@ -523,7 +523,7 @@ Necesito que revises el estado actual del repositorio, vi que apareció github-a
 
 ### 2026-11-19 (hora no registrada) · Claude Code · Claude Opus 5.5
 
-Respuesta de Josué (botón), a «¿Cierro el PR #1 de Codex, que quedó obsoleto?»:
+Respuesta del coordinador (botón), a «¿Cierro el PR #1 de Codex, que quedó obsoleto?»:
 
 ```text
 Sí, ciérralo
@@ -543,13 +543,13 @@ Sí, corrige lo de las fechas del Dashboard
 
 ### 2026-11-22 (hora no registrada) · Claude Code · Claude Opus 5.5 (modo Plan)
 
-Mensaje de Josué (adjuntó `26.11.20.v3[print].Guia_Lab_13_Internacionalizacion_Localizacion (1).docx` y `26.11.20.v2P.Spec_Trabajo_Grupal_W13_Investing_AI_Internacionalizado.docx`):
+Mensaje del coordinador (adjuntó `26.11.20.v3[print].Guia_Lab_13_Internacionalizacion_Localizacion (1).docx` y `26.11.20.v2P.Spec_Trabajo_Grupal_W13_Investing_AI_Internacionalizado.docx`):
 
 ```text
 Ahora te adjunto la guía del lab 13 grupal. Para el proyecto, es decir el siguiente avance. También te adjunto la otra guía, los dos hablan de internacionalización, hay rubrica. No hagas caso a G2. Entrarás en modo plan por los cambios que realizarás, realiza la internacionalización a todos los idiomas que se te hagan posibles, ve más allá. Analiza los dos documentos a profundidad, si necesitas otros documentos o si tienes preguntas hazmelas saber antes de que empieces a generar el plan. Este es el repositorio que nos pasó el profesor: https://github.com/mbaernestocr-tech/ihc-internacionalizacion-i18n-lab13.git. Solo es de referencia,no quiere decir que vayas a copiar tal cual la interfaz, mantengamos la que tenemos. Primero entrarás en modo plan para el desarrollo de la internacionalización, luego en otra iteración se mejorará la interfaz y otros aspectos.
 ```
 
-Respuestas de Josué a las preguntas del plan:
+Respuestas del coordinador a las preguntas del plan:
 
 ```text
 ¿Qué es G2? → Sección G.2: Qué NO se pide
@@ -558,11 +558,11 @@ Pantallas → Solo Configuración ahora (Recommended)
 Autodetectar → No: siempre es-PE (Recommended)
 ```
 
-Josué aprobó el plan («Internacionalización de Ernesto Investing AI a 13 idiomas»).
+El coordinador aprobó el plan («Internacionalización de Ernesto Investing AI a 13 idiomas»).
 
 ### 2026-11-23 (hora no registrada) · Claude Code · Claude Opus 5.5
 
-Respuesta de Josué al botón «¿Fusiono el PR #43 y abro el PR de T-105?»:
+Respuesta del coordinador al botón «¿Fusiono el PR #43 y abro el PR de T-105?»:
 
 ```text
 Sí, fusiona y abre
@@ -570,7 +570,7 @@ Sí, fusiona y abre
 
 ### 2026-11-23 (hora no registrada) · Claude Code · Claude Opus 5.5
 
-Mensajes de Josué tras abrir el PR #44:
+Mensajes del coordinador tras abrir el PR #44:
 
 ```text
 Sí, fusiónalo
@@ -592,7 +592,7 @@ Junto al próximo
 Ahora mejoremos la interfaz, la siguiente iteración
 ```
 
-Respuestas de Josué a las preguntas del plan:
+Respuestas del coordinador a las preguntas del plan:
 
 ```text
 Navegación → Barra lateral profesional (Recommended)
@@ -604,7 +604,7 @@ Referencias → No, usa tu criterio (Recommended)
 Vuelve a enviarme tu request para aprobar el plan que generaste
 ```
 
-Josué aprobó el plan («Interfaz ultra-realista y sistema completo · iteración 2»).
+El coordinador aprobó el plan («Interfaz ultra-realista y sistema completo · iteración 2»).
 
 ### 2026-11-23 (hora no registrada) · Claude Code · Claude Opus 5.5
 
@@ -684,7 +684,7 @@ Con la Spec W14 adjunta (`26.11.27.W14.T14.v2P_Spec_Trabajo_Grupal_W14_Investing
 Ahora ya es el último avance de este proyecto, te adjunto las indicaciones del profesor, me parece que es hacer de la aplicación un PWA, escritorio, web, movil. El profesor menciona cosas que no se deben hacer, evalualos, pero no haría caso, tienes que hacer el mejor proyecto que se te ocurra, me parece que ya está completo, mejorarías quizás la interfaz, usabilidad, etc, pero me parece que todo ya está correcto, recuerda que es el último avance, será la versión final del proyecto.Analiza los requerimientos del profesor a profundidad, estarás en modo plan, si tienes preguntas hazmelo saber antes de que empieces a generar el plan.
 ```
 
-Respuestas de Josué a las preguntas del plan:
+Respuestas del coordinador a las preguntas del plan:
 
 ```text
 Materiales → Este es el repositorio del profesor donde estaba la guía: https://github.com/mbaernestocr-tech/ihc-modelos-conceptuales-lab14.git
@@ -694,7 +694,7 @@ Atajos → Cumplir la Spec (Recommended)
 Entregables → Todos los entregables, menos lo del video,Documento final,Diagramas UML,Notebook ejecutado
 ```
 
-Josué aprobó el plan («Versión final W14: Investing AI completo, coherente y web de verdad»).
+El coordinador aprobó el plan («Versión final W14: Investing AI completo, coherente y web de verdad»).
 
 ### 2026-11-30 (hora no registrada) · Claude Code · Claude Opus 5.5
 

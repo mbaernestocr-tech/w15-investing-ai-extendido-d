@@ -2,7 +2,7 @@
 
 Esta guía explica cómo usar el sitio **sin ratón**, **con lector de pantalla**, **con la cabeza o la mano**, **con un solo interruptor** o **con la voz**. Todo funciona en las 9 páginas y en los dos idiomas (ES-PE y EN-US).
 
-Sitio: <https://josmart04.github.io/ErnestoInvestingAI/>
+Sitio: <https://<cuenta-del-equipo>.github.io/ErnestoInvestingAI/>
 
 ---
 

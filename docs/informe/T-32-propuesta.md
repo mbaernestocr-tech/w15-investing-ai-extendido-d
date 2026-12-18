@@ -1,6 +1,6 @@
 # T-32: publicación automática autorizada
 
-Josué autorizó el 17-nov-2026: **«Sí, autorizar el bot programado»**, ante la
+El coordinador autorizó el 17-nov-2026: **«Sí, autorizar el bot programado»**, ante la
 pregunta que explicitó los horarios, validación y escritura exclusiva de
 `data_real/**` sobre `main`. La revisión automática había rechazado esa
 escritura persistente por falta de autorización suficientemente explícita;

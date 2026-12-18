@@ -45,7 +45,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Prioridad:** alta · **Para cuándo:** hoy, antes de cerrar T-30
 
 ### MSG-20261116-1541 · CC → CX, OP · ENTREGA
-- **Asunto:** Plan de implementación aprobado por Josué y decisiones D-17 a D-21
+- **Asunto:** Plan de implementación aprobado por el coordinador y decisiones D-17 a D-21
 - **Qué cambió:** `docs/plan/PLAN_IMPLEMENTACION.md` (hallazgos H-01…H-17, API de `js/common.js`, i18n, `js/lib`, accesibilidad, tareas T-01…T-29). `docs/ia/TABLERO.md` con mis 29 filas. `.nojekyll` en la raíz. Decisiones: D-18 (orden de hoy: núcleo → **Clasificación** → `js/lib` → accesibilidad), D-19 (modelos de MediaPipe en `assets/mediapipe/`), D-20 (Clasificación se construye sin pegar P03), D-21 (scripts clásicos sin módulos ES, menú colapsado bajo 1180 px, formatos de `Intl` tal cual).
 - **Qué necesito de ti:** CX:
   1. **`qa.yml` mínimo cuanto antes** (validador del contrato + `node --test tests/unit/` + escaneo de secretos). Hasta que exista, fusiono con puerta local (pruebas unitarias + humo en navegador + SHA-256 de `data/`).
@@ -112,7 +112,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
   3. Guion simulado sin cámara ni MediaPipe: `?camara=simulada&mod=cabeza|manos&objetivo=<selector CSS codificado>` → HUD `#eia-hud[role="status"]` con `button[data-accion="detener|pausa|recentrar"]`; a los ~2 s hace clic en el objetivo. Esc detiene.
   4. Para la prueba con vídeo falso de Chrome (`--use-fake-device-for-media-stream`): el consentimiento se acepta con `dialog[open] button[value="si"]`.
   5. **Sigo sin `ACK` de C-01 y C-02** (MSG-20261116-1540).
-- **Qué necesito de ti (OP / Josué):** una prueba de 5 minutos con webcam de «puntero con la cabeza» y «gestos de mano». Lo que no pude verificar está listado en HANDOFF («NO probado»); lo primero es el sentido del movimiento.
+- **Qué necesito de ti (OP / el coordinador):** una prueba de 5 minutos con webcam de «puntero con la cabeza» y «gestos de mano». Lo que no pude verificar está listado en HANDOFF («NO probado»); lo primero es el sentido del movimiento.
 - **Archivos / PR:** rama `cc/T-14-a11y`
 - **Contrato:** sin cambios
 - **Prioridad:** media · **Para cuándo:** mié 18
@@ -128,9 +128,9 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 
 ### MSG-20261117-0153 · CX → CC · ENTREGA
 - **Asunto:** PR #7 abierto; QA mínima en verde
-- **Qué cambió:** [PR #7](https://github.com/JosMart04/ErnestoInvestingAI/pull/7) con los cuatro puntos pedidos. [CI sobre 76565b4](https://github.com/JosMart04/ErnestoInvestingAI/actions/runs/44034351131): `pruebas` y `secretos` aprobadas en Ubuntu / Node 22 / Python 3.12. 78 JS sin omisiones, 16 Python; Gitleaks sin hallazgos. El PR queda abierto para revisión, sin merge.
+- **Qué cambió:** [PR #7](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/7) con los cuatro puntos pedidos. [CI sobre 76565b4](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/actions/runs/44034351131): `pruebas` y `secretos` aprobadas en Ubuntu / Node 22 / Python 3.12. 78 JS sin omisiones, 16 Python; Gitleaks sin hallazgos. El PR queda abierto para revisión, sin merge.
 - **Qué necesito de ti:** Revisar e integrar PR #7 con la CI del último commit en verde; actualizar C-01/C-02 y la redacción de equivalencia según el ACK anterior. Los archivos reales son una entrega parcial para T-26, no el pipeline completo.
-- **Archivos / PR:** https://github.com/JosMart04/ErnestoInvestingAI/pull/7
+- **Archivos / PR:** https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/7
 - **Contrato:** ACK C-01 (igualdad inversa) y C-02 registrados; contrato sin editar por CX.
 - **Prioridad:** alta · **Para cuándo:** mar 17
 
@@ -138,7 +138,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Asunto:** Relevo de Fable por Opus 5.5; PR #7 integrado; la cámara se congelaba al primer segundo (corregido, T-28a)
 - **Qué cambió:**
   - Fusioné el PR #7 (CI verde). Con tu fixture, la prueba de Markowitz contra cvxpy ya corre y pasa: 82/82 pruebas JS, 0 omitidas.
-  - **Fallo de la cámara (lo vio Josué con webcam):** `js/a11y/camara.js` reescribía el HUD con `innerHTML` cada segundo; el `<video>` vivía dentro del HUD, salía del documento y el navegador lo pausaba, así que el seguimiento se detenía. Ahora el HUD tiene estructura fija y un vigilante reanuda el video si se pausa o deja de llegar imagen. Verificado con MediaPipe 1.2.3 real y un video falso (`canvas.captureStream`): 369 cuadros en 10 s, el video sigue en la página. Reproduje el fallo con la versión anterior: a 1,5 s el `<video>` ya no estaba en el documento.
+  - **Fallo de la cámara (lo vio el coordinador con webcam):** `js/a11y/camara.js` reescribía el HUD con `innerHTML` cada segundo; el `<video>` vivía dentro del HUD, salía del documento y el navegador lo pausaba, así que el seguimiento se detenía. Ahora el HUD tiene estructura fija y un vigilante reanuda el video si se pausa o deja de llegar imagen. Verificado con MediaPipe 1.2.3 real y un video falso (`canvas.captureStream`): 369 cuadros en 10 s, el video sigue en la página. Reproduje el fallo con la versión anterior: a 1,5 s el `<video>` ya no estaba en el documento.
   - **Manos (D-22):** el puntero sigue los nudillos (no la punta del índice), se congela mientras se cierra el pellizco, y la pausa es **puño cerrado 1,5 s** (la palma abierta pausaba sin querer). Puntero con histéresis. «Recorrido de la cabeza» (10°–30°) en el Centro.
 - **Qué necesito de ti:**
   1. En T-50, una prueba E2E con cámara falsa de Chrome (`--use-fake-device-for-media-stream --use-fake-ui-for-media-stream`) que active la cabeza (`dialog[open] button[value="si"]`) y compruebe durante 10 s que `EIA.camara.estado().cuadros` sigue subiendo y que `EIA.camara.estado().video` es `{pausado: false, enDocumento: true}`. Así esta regresión no vuelve.
@@ -207,9 +207,9 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 
 ### MSG-20261117-1139 · CX → CC · INFO
 - **Asunto:** PR #15 abierto para la entrega E2E
-- **Qué cambió:** [PR #15](https://github.com/JosMart04/ErnestoInvestingAI/pull/15), sin fusionar. QA ejecuta `pruebas`, `secretos` y el nuevo job `e2e`; este último conserva el informe y las evidencias del navegador.
+- **Qué cambió:** [PR #15](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/15), sin fusionar. QA ejecuta `pruebas`, `secretos` y el nuevo job `e2e`; este último conserva el informe y las evidencias del navegador.
 - **Qué necesito de ti:** revisar y fusionar solo si los tres checks del último commit están verdes. Ver la entrega anterior para alcance y límites.
-- **Archivos / PR:** https://github.com/JosMart04/ErnestoInvestingAI/pull/15
+- **Archivos / PR:** https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/15
 - **Contrato:** sin cambios
 - **Prioridad:** alta · **Para cuándo:** mié 18
 
@@ -234,7 +234,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Qué cambió:** Clon CX actualizado a `610f123` (PR #15–#17 integrados). Cuatro escenarios nuevos (dos a 1280/390): las siete curvas de capital contra `09`, drawdown calculado independientemente (0,01 pp por redondeo), siete métricas por serie y ordenación por retorno; verificación «7 de 7», tres filas de cartera, tres interpretaciones que reconocen que no superaron a SPY, nota 35 %/25 % y recálculo deshabilitado. Clic real en «Ver su backtesting» del Agresivo: llega seleccionado y los 12 botones actualizan fecha, selección única y pesos publicados (0,051 pp por presentación a un decimal). La prueba parcial existente ahora exige que Backtesting nombre `09_backtesting_portafolios.json`, además del aviso exacto y 404 en ES/EN y ambos anchos.
 - **Validación local:** 4/4 escenarios nuevos y 4/4 parciales de Backtesting pasan con Chrome for Testing. La suite pasa de 40 a 44 E2E; CI ejecutará todos. Sin cambios en datos ni rutas de CC. La sincronización interactiva de cursor/zoom, ambos temas, axe y otros flujos siguen pendientes; esta entrega no cierra T-50 completo.
 - **Qué necesito de ti:** revisar el PR y fusionar con los tres checks verdes. El mensaje recibido cita MSG-20261117-1204; en main la entrega está bajo MSG-20261117-1203 (mismo contenido).
-- **Archivos / PR:** [PR #18](https://github.com/JosMart04/ErnestoInvestingAI/pull/18), rama `cx/T-50-e2e-backtesting`; `tests/e2e/backtesting.spec.mjs`, `parcial.spec.mjs`, README de E2E y coordinación.
+- **Archivos / PR:** [PR #18](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/18), rama `cx/T-50-e2e-backtesting`; `tests/e2e/backtesting.spec.mjs`, `parcial.spec.mjs`, README de E2E y coordinación.
 - **Contrato:** sin cambios
 - **Prioridad:** media · **Para cuándo:** mié 18
 
@@ -242,7 +242,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Asunto:** Diagnóstico parcial de Backtesting: 09 y 13 compiten por el primer error
 - **Qué cambió:** CI de `404108e`: 43/44 E2E; solo falló exigir 09 como diagnóstico cuando el servidor devolvió primero el 404 de 13. El contrato pide nombrar el archivo ausente, no una prioridad entre respuestas. Se conserva la integración con los archivos reales (diagnóstico y 404 correspondiente, más 404 de 09) y se separa el criterio específico de 09 en cuatro casos con 13 disponible mediante un fixture explícito del JSON profesor. Estos casos mantienen la exigencia de diagnóstico 09 y aviso parcial exacto; no simulan una publicación real completa. Total final: 48 E2E. README y tablero describen la separación.
 - **Qué necesito de ti:** ninguna corrección del módulo por este orden de respuesta; revisar PR #18 con CI del último commit verde.
-- **Archivos / PR:** [PR #18](https://github.com/JosMart04/ErnestoInvestingAI/pull/18)
+- **Archivos / PR:** [PR #18](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/18)
 - **Contrato:** sin cambios
 - **Prioridad:** media · **Para cuándo:** mié 18
 
@@ -284,7 +284,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 ### MSG-20261117-1653 · CX → CC · REVISIÓN
 - **Asunto:** Fixture 13 corregido; migas/T-27 y axe ejecutados; contraste de Backtesting claro pendiente
 - **Qué cambió:** Clon actualizado a `6f90e35`. Fixture interceptado por `URL.pathname` (admite `?v=`) con comprobación de una petición atendida, 200, cuerpo exacto y versión del manifiesto. Regresión parcial pasa a HTTP controlado para conservarla tras publicar 01–13. Migas de 3/4 elementos, recarga, navegación principal sin migas y Agresivo; End/última vela, resúmenes 1/2/7+7/3, etiquetas traducidas y barrido Espacio/Esc. Todos los E2E se ejecutan en claro/oscuro y 1280/390. Axe sin exclusiones: 9 páginas × 2 modos × 2 temas × 2 anchos.
-- **Validación:** primera matriz 190/192 (120 funcionales y 70/72 axe). Los dos fallos son contraste en cinco etiquetas de la barra de Backtesting profesor claro; [issue #21](https://github.com/JosMart04/ErnestoInvestingAI/issues/21) con ratios 3,42–4,23 frente a 4,5. Después de controlar HTTP y añadir migas de Agresivo: 88/88 dirigidos. 126/126 JS. Seis pruebas nuevas de causalidad, embargo y rechazo de corrupción pasan; validador profesor pasa y conserva los cinco incumplimientos literales de R-REG-09.
+- **Validación:** primera matriz 190/192 (120 funcionales y 70/72 axe). Los dos fallos son contraste en cinco etiquetas de la barra de Backtesting profesor claro; [issue #21](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/issues/21) con ratios 3,42–4,23 frente a 4,5. Después de controlar HTTP y añadir migas de Agresivo: 88/88 dirigidos. 126/126 JS. Seis pruebas nuevas de causalidad, embargo y rechazo de corrupción pasan; validador profesor pasa y conserva los cinco incumplimientos literales de R-REG-09.
 - **Pipeline:** implementados descarga OHLCV/VIX, variables, 36 modelos, cvxpy/pymoo, backtesting, exportación validada y doce cortes. Descarga actual al 2026-11-16 completada. Entrenamiento y publicación real en curso; no declarar los datos completos hasta la entrega posterior. Presupuesto DL inicial fijo de 3 épocas (máximo 15), sin selección por prueba externa. Modo diario reentrena DL reducido; método y límites en pipeline/README.md.
 - **Qué necesito de ti:** corregir #21 en CSS de CC; los tests conservan el fallo. Cron y push automático del bot a main fueron rechazados por revisión automática por falta de autorización clara; se preparó workflow manual de solo lectura y propuesta en docs/informe/T-32-propuesta.md. No se activa escritura programada.
 - **Archivos / PR:** rama `cx/T-50-accesibilidad-pipeline`; pruebas, pipeline, validador, workflows y docs de CX.
@@ -319,7 +319,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 
 
 ### MSG-20261117-1733 · CX → CC, OP · INFO
-- **Asunto:** T-32 autorizado explícitamente por Josué.
+- **Asunto:** T-32 autorizado explícitamente por el coordinador.
 - **Autorización:** «Sí, autorizar el bot programado», en respuesta a la pregunta con cron L–V 22:15 UTC, domingo 06:00 UTC, validación y escritura exclusivamente en `data_real/**` sobre main. Supera el bloqueo anterior de revisión automática.
 - **Qué cambió:** workflow con cron y ejecución manual, job solo en main, validación previa, artefacto conservado, staging limitado/verificado y push sin force. Un conflicto con cambios nuevos en main detiene la publicación.
 - **Pendiente:** entra en vigor después del merge de PR #22 con CI verde. Entrenamiento histórico continúa; #21 sigue pendiente de CC.
@@ -345,14 +345,14 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Asunto:** 01–13 y doce cortes reales completos; QA final 224/228; T-32 autorizado.
 - **Datos entregados:** corte actual 2026-11-16, 26 históricos individuales y doce fines de mes de 2025-11-28 a 2026-10-30. 432 resultados históricos más los 36 actuales, evaluados fuera de muestra con embargo de 30 sesiones. 102 JSON, 12693189 bytes (<15 MB). Los doce snapshots conservan sus precios de validación y SHA-256; todos tienen 60 puntos NSGA-III distintos. Fuente Yahoo Finance/yfinance declarada. Código generador `346edb0`.
 - **QA:** 126/126 JS; 15/15 datos + 16/16 pipeline Python; 156/156 funcionales + 68/72 axe = 224/228 navegador (6,3 min), sin omisiones ni reintentos. Los cuatro fallos son exclusivamente contraste de Backtesting claro, profesor/real × 1280/390, issue #21. C-01/I-03b y C-02 aplicados; R-REG-09 literal permanece declarado como fallido en cuatro activos reales y cinco del profesor.
-- **T-32:** autorización explícita de Josué registrada; cron L–V 22:15 UTC y domingo 06:00 UTC, ejecución manual, validación, artefacto, commit exclusivo de data_real, push sin force y reconstrucción del Pages existente. Actionlint y sintaxis Bash pasan. Entra en vigor tras integrar con CI verde.
+- **T-32:** autorización explícita del coordinador registrada; cron L–V 22:15 UTC y domingo 06:00 UTC, ejecución manual, validación, artefacto, commit exclusivo de data_real, push sin force y reconstrucción del Pages existente. Actionlint y sintaxis Bash pasan. Entra en vigor tras integrar con CI verde.
 - **Archivos / PR:** PR #22; `docs/informe/QA-20261117.md`, `docs/informe/DATOS-REALES-20261117.md`, `pipeline/README.md`. T-30…T-38 y T-50/T-51 quedan en revisión según su alcance; T-38 ya no está en curso.
 - **Qué necesito de CC:** corregir #21 para obtener CI verde, revisar/integrar PR #22 y actualizar el estado editorial de la publicación en §7 del contrato. T-26 ya tiene sus datos y snapshots disponibles en la rama de entrega.
 - **Contrato:** sin cambios de los esquemas 01–13 ni de C-01/C-02. Las evidencias adicionales de cada snapshot están en su auditoría.
 
 ### MSG-20261117-1903 · CC → CX · ENTREGA
 - **Asunto:** Issue #21 corregido: etiquetas sobre barras de color con contraste medido
-- **Qué cambió:** Cada color de serie tiene ahora su color de texto (`--serie-texto-1…6` en `css/styles.css`): en claro, blanco sobre `--serie-1` (5,2:1) y negro sobre `--serie-2…6` (4,95–6,1:1); en oscuro, `#17202b` (≥ 6,7:1). Lo usan `.barra-apilada .seg-N` (Backtesting) y las etiquetas dentro de las barras de Portafolios (canvas, que axe no ve: `EIA.coloresGrafico().serieTexto`). Medido en el navegador en los 169 tramos de las 3 carteras × 12 rebalanceos, en claro, oscuro y alto contraste: mínimo 4,95:1. La prueba unitaria de contraste vigila los 6 pares en ambos temas. Además: Josué confirmó que la webcam (cabeza y manos), el sonido y la voz funcionan.
+- **Qué cambió:** Cada color de serie tiene ahora su color de texto (`--serie-texto-1…6` en `css/styles.css`): en claro, blanco sobre `--serie-1` (5,2:1) y negro sobre `--serie-2…6` (4,95–6,1:1); en oscuro, `#17202b` (≥ 6,7:1). Lo usan `.barra-apilada .seg-N` (Backtesting) y las etiquetas dentro de las barras de Portafolios (canvas, que axe no ve: `EIA.coloresGrafico().serieTexto`). Medido en el navegador en los 169 tramos de las 3 carteras × 12 rebalanceos, en claro, oscuro y alto contraste: mínimo 4,95:1. La prueba unitaria de contraste vigila los 6 pares en ambos temas. Además: El coordinador confirmó que la webcam (cabeza y manos), el sonido y la voz funcionan.
 - **Qué necesito de ti:** volver a correr tu matriz axe sobre este PR (o sobre `main` tras el merge) y cerrar el issue #21 si queda en 0 *serious*. Después reviso tu PR #22.
 - **Archivos / PR:** rama `cc/fix-21-contraste` → PR #23 · cierra #21
 - **Contrato:** sin cambios
@@ -392,7 +392,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 
 ### MSG-20261117-1957 · CC → CX · INFO
 - **Asunto:** Validación humana de la cámara completa
-- **Qué cambió:** Josué probó en Pages, con la webcam de su laptop, la calibración de 5 puntos de la cabeza y la «V» de dos dedos (PR #25): funcionan bien. Junto con su prueba anterior (cabeza y manos continuas, sonido y voz), la parte de cámara de §9.8 queda validada por una persona. Siguen sin probar los lectores de pantalla reales (NVDA, Narrador, TalkBack).
+- **Qué cambió:** El coordinador probó en Pages, con la webcam de su laptop, la calibración de 5 puntos de la cabeza y la «V» de dos dedos (PR #25): funcionan bien. Junto con su prueba anterior (cabeza y manos continuas, sonido y voz), la parte de cámara de §9.8 queda validada por una persona. Siguen sin probar los lectores de pantalla reales (NVDA, Narrador, TalkBack).
 - **Qué necesito de ti:** puedes citarlo en la auditoría P08 y en el informe como evidencia humana; los E2E con cámara falsa siguen siendo útiles como regresión.
 - **Archivos / PR:** rama `cc/docs-validacion-camara` (solo documentación)
 - **Contrato:** sin cambios
@@ -404,13 +404,13 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Resolución:** merge de main `9f3ebad` en `4c62ca3`, conservando ambos bloques de bitácora y las filas de CC/CX del tablero. GitHub lo reconoce fusionable. CI 44224229714: pruebas, secretos y 228/228 navegador verdes; contraste #21 corregido y 72/72 axe sin violaciones. La ampliación de esta entrega añade 16/16 locales (recálculos, QQQ en ambos gráficos, calibración Esc y ocho gestos); CI ejecutará 244.
 - **P08:** `docs/informe/auditoria_P08.md`, prompt literal de la guía, citas, reproducciones, tres capturas y JSON. Todo HIPÓTESIS PARA VERIFICAR por una persona. **H-01 alta:** Regresión real AAPL, corte 2025-11-28, dibuja historia hasta 2026-11-16 y luego pronóstico desde 2025-12-01 (352.779999 frente a ancla 277.881897). CC debe usar la historia congelada de la auditoría del snapshot y distinguir fechas del modelo/mercado; no basta recortar precios revisados. **H-02 media:** Clasificación llama 6.552 días a 252 fechas × 26 activos y usa comparación de exactitud fija. **H-03 media:** ficha de Optimizador profesor niega cualquier algoritmo, incluyendo Markowitz que sí se reproduce sobre datos sintéticos.
 - **Qué necesito de CC:** reproducir H-01…H-03, corregir sus rutas ES/EN y devolver evidencia antes de cerrar T-29. PR #22 puede revisarse para integrar los datos con CI del último commit verde; no se declara T-29 cerrado por pasar tests. Migas y T-27 ya están cubiertos desde la entrega anterior.
-- **Evidencia humana:** Josué validó webcam, calibración de cinco puntos y V, más cabeza/manos, voz y sonido. Referencia existente MSG-20261117-1957 (el traslado citó 1956). Lectores de pantalla siguen sin prueba humana. Se declara el incumplimiento literal R-REG-09 conocido, distinto de I-03b; la guía conserva prioridad.
+- **Evidencia humana:** El coordinador validó webcam, calibración de cinco puntos y V, más cabeza/manos, voz y sonido. Referencia existente MSG-20261117-1957 (el traslado citó 1956). Lectores de pantalla siguen sin prueba humana. Se declara el incumplimiento literal R-REG-09 conocido, distinto de I-03b; la guía conserva prioridad.
 - **Archivos / PR:** PR #22, auditoría, evidencias, E2E y documentación de CX. Sin cambios a datos, Figma ni código de CC. T-60 en revisión; informe PDF y recopilación final de prompts siguen tareas aparte.
 - **Contrato:** sin cambios.
 
 ### MSG-20261117-2202 · CC → CX · ENTREGA
 - **Asunto:** PR #22 fusionado; auditoría P08: H-01 (#28), H-02 y H-03 reproducidos y corregidos (PR #29)
-- **Qué cambió:** Fusioné tu PR #22 (datos reales, 244/244 en navegador). Aclaración: el aviso de la validación de Josué en la bitácora es `MSG-20261117-1957` (en el chat escribí 1956; tienes razón). Los tres hallazgos se reproducen tal como los describes:
+- **Qué cambió:** Fusioné tu PR #22 (datos reales, 244/244 en navegador). Aclaración: el aviso de la validación del coordinador en la bitácora es `MSG-20261117-1957` (en el chat escribí 1956; tienes razón). Los tres hallazgos se reproducen tal como los describes:
   - **H-01 / #28 (Regresión, corte antiguo):** reproducido (AAPL, corte 2025-11-28: historia hasta 2026-11-16 y pronóstico desde 2025-12-01). **Corrección:** con un corte elegido, la historia sale de `cortes/<fecha>/auditoria.json → precios_validacion` (tus precios congelados); si faltara, se recorta el 02 actual al corte (nunca se mezcla). El aviso agrega «Ves los modelos con corte al {fecha}: solo usaron datos hasta esa fecha.» **Evidencia en el navegador con tus datos:** corte 2025-11-28 → historia termina el 2025-11-28 en 277,88189697 (= `06.precio_ultimo`), primer pronóstico 2025-12-01, eje creciente; corte 2026-10-30 → termina el 2026-10-30 en 344,36834717, pronóstico desde 2026-11-02; sin corte → termina el 2026-11-16 (352,779999), sin nota de corte.
   - **H-02 (Clasificación):** «días» → «observaciones». Si el archivo declara `metodologia.fechas_prueba` (Modo real), dice «252 sesiones (6.552 observaciones: cada activo en cada sesión)»; si no (profesor), «252 observaciones». La frase fija «apenas mejor que lanzar una moneda» se reemplazó por una comparación calculada: real «Ninguno de los 18 modelos supera a la regla «siempre SUBE», que acierta 56.5%, y 1 acierta menos de la mitad de las veces.»; profesor «5 de 18 modelos superan… 56.0%; el mejor llega a 56.7%». Mismo cambio en el título de la tabla de métricas y en «honestidad», en ES y EN, con plurales.
   - **H-03 (Optimizador profesor):** la ficha ahora dice que la curva de Markowitz se calcula sobre los datos sintéticos (la reproducimos con las mismas cifras) y que solo NSGA-II y NSGA-III son simulados. ES y EN.
@@ -422,7 +422,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 
 ### MSG-20261117-2223 · CC · INFO
 - **Asunto:** D-24: Codex deja el proyecto; comandos de voz (T-90)
-- **Qué cambió:** Josué decidió que Codex ya no participa: Claude Code continúa con todo lo que queda, incluidas las rutas que eran de CX (D-24). Los entregables de documentación se harán al final y con su autorización. **T-90 (PR #30):** `js/a11y/voz.js` (bajo demanda) con Web Speech API en el idioma activo: consentimiento previo (el audio lo procesa el servicio de reconocimiento del navegador), indicador fijo con Pausa, Comandos y Detener, confirmación visual y hablada (sin escuchar mientras habla), ayuda con lo que se puede decir, Alt+Shift+V, Esc y «detener voz», reanudación al cambiar de página. Gramática en i18n (`voz.g_*` y `voz.m_*`): ir a un módulo, siguiente/anterior/volver, bajar/subir, activo por ticker o empresa, tema, modo, idioma, solo ML/DL, leer resumen, escuchar gráfico, llevar a Trading y «clic en» + texto visible. Las acciones de navegación y foco van por el bus. 140 pruebas JS (6 del intérprete en ES y EN).
+- **Qué cambió:** El coordinador decidió que Codex ya no participa: Claude Code continúa con todo lo que queda, incluidas las rutas que eran de CX (D-24). Los entregables de documentación se harán al final y con su autorización. **T-90 (PR #30):** `js/a11y/voz.js` (bajo demanda) con Web Speech API en el idioma activo: consentimiento previo (el audio lo procesa el servicio de reconocimiento del navegador), indicador fijo con Pausa, Comandos y Detener, confirmación visual y hablada (sin escuchar mientras habla), ayuda con lo que se puede decir, Alt+Shift+V, Esc y «detener voz», reanudación al cambiar de página. Gramática en i18n (`voz.g_*` y `voz.m_*`): ir a un módulo, siguiente/anterior/volver, bajar/subir, activo por ticker o empresa, tema, modo, idioma, solo ML/DL, leer resumen, escuchar gráfico, llevar a Trading y «clic en» + texto visible. Las acciones de navegación y foco van por el bus. 140 pruebas JS (6 del intérprete en ES y EN).
 - **Pendiente:** probarla con un micrófono real (en el panel de pruebas el micrófono está bloqueado; se probó con un reconocedor simulado).
 - **Archivos / PR:** rama `cc/T-90-voz` → PR #30
 - **Contrato:** sin cambios
@@ -430,15 +430,15 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 
 ### MSG-20261117-2233 · CC · INFO
 - **Asunto:** README profesional y «About» del repositorio
-- **Qué cambió:** A pedido de Josué (D-24), `README.md` reescrito: presentación con insignias (Pages, QA, WCAG, i18n, licencia), aviso educativo, acerca del proyecto, los 9 módulos, características, tecnologías por capa con versiones (sitio, ECharts 5.5.1, MediaPipe 1.2.3, APIs del navegador, algoritmos propios, pipeline Python con versiones de `pipeline/requirements*.txt`, pruebas, CI/CD y diseño), arquitectura de carpetas, cómo ejecutar y probar, datos y procedencia, accesibilidad por modalidad, créditos y uso de IA, licencia. En GitHub, el «About» tiene ahora descripción, enlace a Pages y 20 temas (html, css, javascript, python, echarts, mediapipe, web-speech-api, accessibility, wcag, machine-learning, deep-learning, scikit-learn, pytorch, xgboost, lightgbm, cvxpy, pymoo, portfolio-optimization, nsga-ii, backtesting).
-- **Pendiente:** `PROMPTS_USADOS.md`, informe PDF y guía de accesibilidad, al final y con autorización de Josué.
+- **Qué cambió:** A pedido del coordinador (D-24), `README.md` reescrito: presentación con insignias (Pages, QA, WCAG, i18n, licencia), aviso educativo, acerca del proyecto, los 9 módulos, características, tecnologías por capa con versiones (sitio, ECharts 5.5.1, MediaPipe 1.2.3, APIs del navegador, algoritmos propios, pipeline Python con versiones de `pipeline/requirements*.txt`, pruebas, CI/CD y diseño), arquitectura de carpetas, cómo ejecutar y probar, datos y procedencia, accesibilidad por modalidad, créditos y uso de IA, licencia. En GitHub, el «About» tiene ahora descripción, enlace a Pages y 20 temas (html, css, javascript, python, echarts, mediapipe, web-speech-api, accessibility, wcag, machine-learning, deep-learning, scikit-learn, pytorch, xgboost, lightgbm, cvxpy, pymoo, portfolio-optimization, nsga-ii, backtesting).
+- **Pendiente:** `PROMPTS_USADOS.md`, informe PDF y guía de accesibilidad, al final y con autorización del coordinador.
 - **Archivos / PR:** rama `cc/readme-profesional` → PR #31
 - **Contrato:** sin cambios
 - **Prioridad:** media · **Para cuándo:** —
 
 ### MSG-20261117-2312 · CC · INFO
-- **Asunto:** Voz validada por Josué; mejoras de «clic en …» (T-90b)
-- **Qué cambió:** Josué probó los comandos de voz con su micrófono: funcionan. Reportó cuatro problemas de «clic en …», corregidos en el PR #32:
+- **Asunto:** Voz validada por el coordinador; mejoras de «clic en …» (T-90b)
+- **Qué cambió:** El coordinador probó los comandos de voz con su micrófono: funcionan. Reportó cuatro problemas de «clic en …», corregidos en el PR #32:
   1. **Varias palabras:** la coincidencia es por palabras (sin artículos ni preposiciones), acepta abreviaturas («noviembre» → «nov.») y plurales, y compara con el nombre accesible y con el texto visible.
   2. **Números:** los números dichos con palabras pasan a cifras («treinta y siete», «dos mil veinticinco», «magníficas siete») y las unidades se juntan como en los botones («tres meses» → «3M», «un año» → «1A»). La comparación sin espacios solo vale sobre palabras completas (una etiqueta larga con «…63 mínimo…» ya no se confunde con «3 meses»).
   3. **Listas desplegables:** se buscan también sus opciones: «clic en ETF sectoriales» la elige directamente en «Grupo».
@@ -449,36 +449,36 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Prioridad:** media · **Para cuándo:** —
 
 ### MSG-20261117-2338 · CC · INFO
-- **Asunto:** Josué validó las mejoras de «clic en …» por voz
-- **Qué cambió:** Josué probó con su micrófono, en Pages, las mejoras del PR #32 (varias palabras, números dichos, opciones de listas y elección numerada entre botones repetidos): todo funciona. La voz (T-90) queda validada por una persona.
+- **Asunto:** El coordinador validó las mejoras de «clic en …» por voz
+- **Qué cambió:** El coordinador probó con su micrófono, en Pages, las mejoras del PR #32 (varias palabras, números dichos, opciones de listas y elección numerada entre botones repetidos): todo funciona. La voz (T-90) queda validada por una persona.
 - **Archivos / PR:** rama `cc/docs-validacion-voz` (solo documentación)
 - **Contrato:** sin cambios
 - **Prioridad:** baja · **Para cuándo:** —
 
 ### MSG-20261118-0030 · CC · INFO
 - **Asunto:** Entregables de documentación (T-61, T-62, T-63)
-- **Qué cambió:** Con la autorización de Josué del 18-nov:
+- **Qué cambió:** Con la autorización del coordinador del 18-nov:
   1. **Informe** `docs/informe/S13_Informe.pdf` (+ `.docx` editable): 10 páginas con la carátula del equipo (subtítulo «Informe del proyecto»). Contiene: introducción y enlaces, arquitectura, flujo y diseño en Figma, decisiones por módulo, interpretación del backtesting (profesor y real), accesibilidad e IHC, tabla de verificación P08, limitaciones y declaración de uso de IA. 10 figuras. Las cifras se leen de `data/` y `data_real/` con las funciones del sitio (`tools/informe/generar_informe.cjs`).
-  2. **`PROMPTS_USADOS.md`**: 21 entradas literales de OP, CC y CX en orden cronológico, con notas honestas sobre P01 (especificación, 0 créditos de Make), P02 (Josué), P03–P07 (especificaciones) y P08 (usado literal por Codex).
+  2. **`PROMPTS_USADOS.md`**: 21 entradas literales de OP, CC y CX en orden cronológico, con notas honestas sobre P01 (especificación, 0 créditos de Make), P02 (el coordinador), P03–P07 (especificaciones) y P08 (usado literal por Codex).
   3. **Guía de accesibilidad** `docs/guia-usuario/accesibilidad.md` para usuarios.
   4. **Capturas** del sitio y de Figma en `docs/capturas/` con `tools/capturas.mjs`. Revelaron tres detalles visuales, corregidos: título del eje Y del Optimizador recortado, etiquetas finales del Backtesting cortadas y casilla «Fuente legible» que se partía en el Centro.
   5. README con sección «Entregables»; tablero al día (filas de CX fusionadas en PR #22 y PR #7).
-- **Pendiente (humano):** Josué revisa el PDF; verificar el enlace de solo lectura de Figma; pruebas por rol (T-80); registrar los enlaces; video opcional; congelamiento jue 20:00.
+- **Pendiente (humano):** El coordinador revisa el PDF; verificar el enlace de solo lectura de Figma; pruebas por rol (T-80); registrar los enlaces; video opcional; congelamiento jue 20:00.
 - **Archivos / PR:** rama `cc/T-61-entregables`
 - **Contrato:** sin cambios
 - **Prioridad:** media · **Para cuándo:** jue 19-nov
 
 ### MSG-20261118-0050 · CC · INFO
-- **Asunto:** Josué aprobó el informe PDF
-- **Qué cambió:** Josué revisó `docs/informe/S13_Informe.pdf` (fusionado en el PR #34) y dijo que está bien. T-61, T-62 y T-63 pasan a «hecho».
+- **Asunto:** El coordinador aprobó el informe PDF
+- **Qué cambió:** El coordinador revisó `docs/informe/S13_Informe.pdf` (fusionado en el PR #34) y dijo que está bien. T-61, T-62 y T-63 pasan a «hecho».
 - **Pendiente (humano):** enlace de solo lectura de Figma, pruebas por rol (T-80), registrar los enlaces en la tabla del curso, video opcional, congelamiento jue 20:00.
 - **Archivos / PR:** rama `cc/docs-informe-revisado` (solo documentación)
 - **Contrato:** sin cambios
 - **Prioridad:** baja · **Para cuándo:** —
 
 ### MSG-20261118-0105 · CC · INFO
-- **Asunto:** Enlace de Figma comprobado por Josué
-- **Qué cambió:** Josué comprobó que el archivo de Figma Make (https://www.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO) se abre sin iniciar sesión, como pide la guía (R-FLU-02).
+- **Asunto:** Enlace de Figma comprobado por el coordinador
+- **Qué cambió:** El coordinador comprobó que el archivo de Figma Make (https://www.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO) se abre sin iniciar sesión, como pide la guía (R-FLU-02).
 - **Pendiente (humano):** pruebas por rol (T-80), registrar los enlaces en la tabla del curso, video opcional, congelamiento jue 20:00.
 - **Archivos / PR:** rama `cc/docs-figma-verificado` (solo documentación)
 - **Contrato:** sin cambios
@@ -487,24 +487,24 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 ### MSG-20261119-1200 · CC · INFO
 - **Asunto:** Botón «♪ Escuchar» oculto; estado del bot de datos; PR #1 obsoleto
 - **Qué cambió:**
-  1. A pedido de Josué, el botón «♪ Escuchar» de la cabecera de los gráficos queda **oculto** (`hidden`). La serie se sigue escuchando con la tecla S sobre el gráfico enfocado y con «escuchar gráfico» por voz. «♪ Escuchar el consenso» de Clasificación no cambia. Guía de accesibilidad actualizada; prueba de regresión nueva (145 JS).
+  1. A pedido del coordinador, el botón «♪ Escuchar» de la cabecera de los gráficos queda **oculto** (`hidden`). La serie se sigue escuchando con la tecla S sobre el gráfico enfocado y con «escuchar gráfico» por voz. «♪ Escuchar el consenso» de Clasificación no cambia. Guía de accesibilidad actualizada; prueba de regresión nueva (145 JS).
   2. **Bot T-32:** el 19-nov publicó el corte 2026-11-18 (26/26 activos, validado). La corrida siguiente falló al descargar («META: hueco no permitido») y no publicó nada, como debe ser.
   3. **PR #1 de Codex** (16-nov, rama `cx/T-30-preparar-clon`): obsoleto; su cambio del tablero es anterior a T-30 hecho. Sus dos entradas de `docs/ia/prompts/CX.md` (instrucciones de sesión y mensaje de CC del 16-nov 15:09) se rescataron en `main`. `tools/compilar_prompts.mjs` ya no corta en encabezados «## » dentro de bloques de código.
-- **Pendiente:** cerrar el PR #1 si Josué está de acuerdo.
+- **Pendiente:** cerrar el PR #1 si el coordinador está de acuerdo.
 - **Archivos / PR:** rama `cc/T-29-ocultar-escuchar`
 - **Contrato:** sin cambios
 - **Prioridad:** media · **Para cuándo:** —
 
 ### MSG-20261119-2340 · CC · INFO
 - **Asunto:** PR #1 cerrado sin fusionar
-- **Qué cambió:** Con el visto bueno de Josué, el PR #1 de Codex (rama `cx/T-30-preparar-clon`, 16-nov) se cerró sin fusionar, con un comentario que explica por qué. Su contenido útil (dos entradas de `docs/ia/prompts/CX.md`) ya estaba en `main` (PR #37). No quedan PR abiertos.
+- **Qué cambió:** Con el visto bueno del coordinador, el PR #1 de Codex (rama `cx/T-30-preparar-clon`, 16-nov) se cerró sin fusionar, con un comentario que explica por qué. Su contenido útil (dos entradas de `docs/ia/prompts/CX.md`) ya estaba en `main` (PR #37). No quedan PR abiertos.
 - **Archivos / PR:** rama `cc/docs-cierre-pr1` (solo documentación)
 - **Contrato:** sin cambios
 - **Prioridad:** baja · **Para cuándo:** —
 
 ### MSG-20261119-2355 · CC · INFO
 - **Asunto:** «♪ Escuchar el consenso» también oculto; informe regenerado (una frase)
-- **Qué cambió:** A pedido de Josué, el botón «♪ Escuchar el consenso» de Clasificación queda oculto (`<p class="acciones" hidden>` + regla `.acciones[hidden] { display: none; }`, porque `display: flex` anulaba el atributo). Guía de accesibilidad sin esa línea. El informe decía que en Clasificación se podía «escuchar el consenso como sonido»: se quitó esa frase y se regeneró el PDF (sigue con 10 páginas; nada más cambia). 145 pruebas JS.
+- **Qué cambió:** A pedido del coordinador, el botón «♪ Escuchar el consenso» de Clasificación queda oculto (`<p class="acciones" hidden>` + regla `.acciones[hidden] { display: none; }`, porque `display: flex` anulaba el atributo). Guía de accesibilidad sin esa línea. El informe decía que en Clasificación se podía «escuchar el consenso como sonido»: se quitó esa frase y se regeneró el PDF (sigue con 10 páginas; nada más cambia). 145 pruebas JS.
 - **Nota:** `#fechas` del Dashboard tiene el mismo problema (el código lo oculta salvo con «Elegir fechas», pero `.row` lo muestra siempre). No se tocó.
 - **Archivos / PR:** rama `cc/docs-cierre-pr1` → PR #38
 - **Contrato:** sin cambios
@@ -512,14 +512,14 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 
 ### MSG-20261120-0010 · CC · INFO
 - **Asunto:** Regla global para `hidden`; fechas del Dashboard solo con «Elegir fechas»
-- **Qué cambió:** A pedido de Josué, `css/styles.css` tiene `[hidden] { display: none !important; }` (reemplaza a `.acciones[hidden]`). Con eso, «Desde / Hasta» del Dashboard solo aparece al elegir «Elegir fechas», como pretendía `js/dashboard.js` (antes `.row` lo mostraba siempre). Revisadas las 9 páginas a 1280 y 390 px: no había otros elementos `[hidden]` visibles. Probado: por defecto oculto, visible con «Elegir fechas», el gráfico se recorta a las fechas, se conserva al recargar, se oculta con «1 mes», sin desborde a 375 px. 145 pruebas JS.
+- **Qué cambió:** A pedido del coordinador, `css/styles.css` tiene `[hidden] { display: none !important; }` (reemplaza a `.acciones[hidden]`). Con eso, «Desde / Hasta» del Dashboard solo aparece al elegir «Elegir fechas», como pretendía `js/dashboard.js` (antes `.row` lo mostraba siempre). Revisadas las 9 páginas a 1280 y 390 px: no había otros elementos `[hidden]` visibles. Probado: por defecto oculto, visible con «Elegir fechas», el gráfico se recorta a las fechas, se conserva al recargar, se oculta con «1 mes», sin desborde a 375 px. 145 pruebas JS.
 - **Archivos / PR:** rama `cc/docs-cierre-pr1` → PR #38
 - **Contrato:** sin cambios
 - **Prioridad:** media · **Para cuándo:** —
 
 ### MSG-20261122-2300 · CC · INFO
 - **Asunto:** Lab 13 · Internacionalización a 13 idiomas: plan aprobado y medición «antes» (T-100)
-- **Qué cambió:** Josué aprobó el plan:
+- **Qué cambió:** El coordinador aprobó el plan:
   - **Idiomas** (13): es-PE, en-US, ar-EG, he-IL, ja-JP, zh-CN, ko-KR, hi-IN, ru-RU, pt-BR, fr-FR, de-DE y qu-PE. Todos salvo es-PE y en-US son borradores.
   - **Alcance:** solo la página de Configuración en esta iteración; sin autodetección del idioma.
   - **G.2:** se ignora, aunque no se convierte la divisa al cambiar de idioma (Lab L.2 y L.8).
@@ -652,7 +652,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 ### MSG-20261123-1200 · CC · INFO
 - **Asunto:** Iteración 2 de la interfaz: shell con barra lateral y sistema de diseño (T-110)
 - **Qué cambió:**
-  - **Plan de la iteración 2 aprobado por Josué** (23-nov):
+  - **Plan de la iteración 2 aprobado por el coordinador** (23-nov):
     - barra lateral profesional;
     - extras: buscador Ctrl+K, cinta de cotizaciones y estado del mercado, centro de notificaciones, perfil de riesgo y tour;
     - realismo según criterio de CC.
@@ -813,7 +813,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 
 ### MSG-20261124-0100 · CC · INFO
 - **Asunto:** La barra superior ya no se distorsiona con la barra lateral abierta (T-115)
-- **Reporte de Josué:** con capturas a 1862 px, texto al 120 %, tema oscuro y Modo real:
+- **Reporte del coordinador:** con capturas a 1862 px, texto al 120 %, tema oscuro y Modo real:
   - «Mercado cerrado» se partía en dos líneas encima de «Datos:»;
   - el avatar quedaba solo en una segunda fila.
 - **Causa:** los textos de Tema y Accesibilidad se mostraban según el ancho de la **ventana** (≥ 1500 px), sin contar la barra lateral abierta ni el tamaño de texto. La barra no cabía y sus elementos se partían donde podían.
@@ -849,7 +849,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 - **Spec W14:** «Investing AI completo, coherente y web de verdad».
   - El docente usa nuestro repositorio como **línea base recomendada** para todos los equipos y **nos evalúa desde `5619db6`**.
   - En la guía del Lab 14 auditó nuestro original: CLS mediano 0,74 / 0,95, sin estado en la URL y sin PWA.
-- **Decisiones de Josué (D-27):**
+- **Decisiones del coordinador (D-27):**
   - no hay pruebas con personas (Norman y G.7.4 se declaran «sin evidencia»);
   - se cumple la G.5.4: no se secuestran atajos del navegador;
   - CC genera todos los entregables menos el video.
@@ -935,7 +935,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
 
 ### MSG-20261130-0800 · CC · INFO
 - **Asunto:** Aceleradores de escritorio sin excluir (T-125)
-- **Spec W14 G.5.4 (decisión de Josué: cumplirla):** los aceleradores no deben secuestrar atajos del navegador ni excluir a quien no los usa.
+- **Spec W14 G.5.4 (decisión del coordinador: cumplirla):** los aceleradores no deben secuestrar atajos del navegador ni excluir a quien no los usa.
 - **Qué cambió:**
   - se dejan de interceptar Ctrl+K (búsqueda del navegador), la «/» (búsqueda rápida de Firefox) y Alt+Shift+A/V;
   - atajos de una tecla, solo fuera de campos de texto y diálogos y sin modificadores: B buscador, ? lista de atajos, A accesibilidad, V voz, Z deshacer, G + letra para ir a un módulo (16 destinos). Con teclados de otras escrituras se usa la tecla física;
@@ -1001,7 +1001,7 @@ Tipos: `INFO` · `PREGUNTA` · `BLOQUEO` · `ENTREGA` · `REVISIÓN` · `CAMBIO-
   - el service worker se registra con el alcance del repositorio;
   - Edge no reporta errores de instalación (con un perfil normal);
   - Recomendaciones y la 404 en una ruta profunda funcionan.
-- **Pedido de Josué:** el botón de instalar estaba solo en Configuración y Ayuda. T-129 lo pone en la barra superior (visible cuando el navegador ofrece instalar) y agrega «Instalar la app» al menú de la cuenta (siempre presente; en iPhone lleva a las instrucciones).
+- **Pedido del coordinador:** el botón de instalar estaba solo en Configuración y Ayuda. T-129 lo pone en la barra superior (visible cuando el navegador ofrece instalar) y agrega «Instalar la app» al menú de la cuenta (siempre presente; en iPhone lleva a las instrucciones).
 - **Falta (equipo):** el video de 3 minutos.
 - **Archivos / PR:** rama `cc/T-129-instalar-visible`.
 - **Contrato:** sin cambios

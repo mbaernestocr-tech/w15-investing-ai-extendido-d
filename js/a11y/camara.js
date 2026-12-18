@@ -7,7 +7,7 @@
    · Una sola modalidad a la vez.
    · Guion simulado (?camara=simulada&mod=cabeza|manos): alimenta el mismo camino con resultados sintéticos, sin cámara ni
      MediaPipe. Sirve para probar bus → puntero → clic de forma automática.
-   Josué lo probó con la webcam de su laptop el 17-nov (cabeza y manos): funciona de forma continua. */
+   El coordinador lo probó con la webcam de su laptop el 17-nov (cabeza y manos): funciona de forma continua. */
 (function (global) {
   "use strict";
   const EIA = global.EIA, $ = global.$;

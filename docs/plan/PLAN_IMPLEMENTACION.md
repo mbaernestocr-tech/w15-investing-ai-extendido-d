@@ -1,12 +1,12 @@
 # PLAN DE IMPLEMENTACIÓN — Ernesto Investing AI
 
-> Escrito por Claude Code (Fable 5.2) el lunes 16-nov-2026 en modo Plan (prompt CC-F-01) y **aprobado por Josué** ese mismo día.
+> Escrito por Claude Code (Fable 5.2) el lunes 16-nov-2026 en modo Plan (prompt CC-F-01) y **aprobado por el coordinador** ese mismo día.
 > Quien retome (Opus 5.5): lee primero `docs/ia/HANDOFF.md`; este plan dice **qué** y **cómo**, el HANDOFF dice **dónde quedó**.
 > El contrato de datos vive en `docs/CONTRATO_DATOS.md`. Los IDs `T-xx`, `H-xx`, `C-xx` e `I-xx` son estables.
 
 ## Contexto
 
-El repo `JosMart04/ErnestoInvestingAI` tiene hoy solo la base del profesor (4 módulos heredados que funcionan, 5 páginas stub, `js/common.js` de 28 líneas y `css/styles.css` de 37) más el paquete de contexto y `figma-src/`. Hay que convertirlo, antes del viernes 20-nov 16:00, en un solo sitio integrado de 9 módulos con doble modo de datos, i18n y accesibilidad. Fable trabaja solo hoy; desde mañana sigue Opus 5.5 (CC-O) leyendo este plan y `docs/ia/HANDOFF.md`. Este plan fija la arquitectura, las APIs y las tareas T-01…T-29 para que otro modelo las ejecute sin ambigüedad, y define lo que Fable construye hoy.
+El repo `<cuenta-del-equipo>/ErnestoInvestingAI` tiene hoy solo la base del profesor (4 módulos heredados que funcionan, 5 páginas stub, `js/common.js` de 28 líneas y `css/styles.css` de 37) más el paquete de contexto y `figma-src/`. Hay que convertirlo, antes del viernes 20-nov 16:00, en un solo sitio integrado de 9 módulos con doble modo de datos, i18n y accesibilidad. Fable trabaja solo hoy; desde mañana sigue Opus 5.5 (CC-O) leyendo este plan y `docs/ia/HANDOFF.md`. Este plan fija la arquitectura, las APIs y las tareas T-01…T-29 para que otro modelo las ejecute sin ambigüedad, y define lo que Fable construye hoy.
 
 ## 1. Estado real verificado (lunes 16-nov)
 
@@ -27,13 +27,13 @@ El repo `JosMart04/ErnestoInvestingAI` tiene hoy solo la base del profesor (4 m�
 | H-04 | **La base incumple contraste en oscuro:** texto blanco sobre `--ac` `#7db7ff` = 2,08:1 (página actual del menú, `button.primary`, `.skip`); velas `#b3261e` sobre panel oscuro 2,51:1; borde de controles `--bd` 1,39:1 (< 3:1, WCAG 1.4.11); Okabe-Ito `#E69F00` (2,25) y `#56B4E9` (2,31) sobre blanco. | Tokens nuevos `--on-ac`, `--bd-ctl`, `--serie-1…6` por tema y una prueba unitaria de contraste sobre `styles.css`. |
 | H-05 | §4.1 permite módulos ES, pero `python -m http.server` en Windows toma el MIME de `.js` del registro; si está mal, los módulos fallan y los scripts clásicos no. El profesor ejecuta así. | **Todo el camino del Modo profesor usa scripts clásicos.** `js/lib` y Workers en «formato dual» (global + `module.exports`) con `importScripts`. Único `import()` dinámico: MediaPipe desde el CDN. |
 | H-06 | «Merge solo con CI en verde», pero `qa.yml` es T-51 (miércoles). | Hasta que exista: puerta local (`node --test "tests/unit/*.test.mjs"` + protocolo de humo de §13 + SHA-256). Pido a CX adelantar un `qa.yml` mínimo. |
-| H-07 | CC-F-01 construye Clasificación sin P03, y PROMPTS_INICIALES no trae `<extensiones_equipo modulo="clasificacion">`: hueco de evidencia para R-FLU-03 / D-14. | **Decidido por Josué:** se sigue sin P03. Clasificación se construye bajo CC-F-01 siguiendo la lista de tareas y restricciones de P03; se registra así en `docs/ia/prompts/CC.md` y en la bitácora para que CX lo declare en `PROMPTS_USADOS.md`. |
+| H-07 | CC-F-01 construye Clasificación sin P03, y PROMPTS_INICIALES no trae `<extensiones_equipo modulo="clasificacion">`: hueco de evidencia para R-FLU-03 / D-14. | **Decidido por el coordinador:** se sigue sin P03. Clasificación se construye bajo CC-F-01 siguiendo la lista de tareas y restricciones de P03; se registra así en `docs/ia/prompts/CC.md` y en la bitácora para que CX lo declare en `PROMPTS_USADOS.md`. |
 | H-08 | Menú móvil: el plan dice < 900 px; el export de Figma colapsa a < 1180 px. | 1180 px (la guía manda seguir el Figma); 9 enlaces + 4 controles no caben antes. |
 | H-09 | Falta `.nojekyll` (Pages compila con Jekyll; `PLAN_MAESTRO.md` tiene front matter y `${{ }}`). | Se agrega en T-01. |
 | H-10 | La guía dice exactitud «52–58 %» (4.2) y «52–57 %» (3.3); los datos dan 52,4–56,7 %. Lo mismo con «18 modelos», «26 activos», «25 %». | Toda cifra se calcula del JSON; los diccionarios i18n no contienen cifras de datos (prueba unitaria con lista blanca: G1, p10–p90, CVaR 95, 1/N…). |
 | H-11 | `Intl` en `es-PE` (Node 24, ICU 78): `+2.93%`, `USD 355.63`, `11 nov. 2026`; el ejemplo de la guía es «+2,93 %». | Se usa `Intl` y se declara. Las fechas ISO se interpretan en UTC (en Lima, UTC−5, `new Date("2026-11-11")` mostraría el día 10). |
 | H-12 | `01` lleva la fecha en el nombre de un campo (`precio_ancla_2026-11-11`); `08.fecha` es 2026-11-13 (generación), no el corte. | La interfaz usa `10.ultimo` y `13.fecha_ancla_precios`; el contrato fija el prefijo `precio_ancla_`. |
-| H-13 | Ninguna IA puede verificar el seguimiento con cámara real. Además el sitio es multipágina: el flujo de cámara muere en cada navegación. | Hoy: lógica pura probada en Node + guion simulado de landmarks + `?puntero=raton`. Reanudación automática por página con consentimiento de sesión. Prueba humana obligatoria (Josué hoy 5 min si puede; Adrian y Augusto mié–jue). |
+| H-13 | Ninguna IA puede verificar el seguimiento con cámara real. Además el sitio es multipágina: el flujo de cámara muere en cada navegación. | Hoy: lógica pura probada en Node + guion simulado de landmarks + `?puntero=raton`. Reanudación automática por página con consentimiento de sesión. Prueba humana obligatoria (el coordinador hoy 5 min si puede; Adrian y Augusto mié–jue). |
 | H-14 | La carga de hoy de §14 son ~7–8 h de trabajo continuo sin tropiezos. | Orden y lista de recorte en §12; HANDOFF tras cada bloque. |
 | H-15 | Las pruebas contra cvxpy/Python dependen de fixtures de CX que hoy no existen. | Hoy se prueba contra los datos del profesor (`04`, `06`, `07`, `09`); las pruebas con fixtures quedan escritas con `skip` si falta el archivo. |
 | H-16 | La guía pone ejecutar NSGA/Markowitz en el navegador bajo «Qué NO se pide». | Workers solo en Modo real; en Modo profesor el control está deshabilitado y explicado (R-OPT-08), con una prueba que lo garantiza. |
@@ -179,7 +179,7 @@ Parte de PLAN_MAESTRO §5 y añade:
 | Barrido (e) | — | `barrido.js` sobre el bus (T-27) |
 | Voz (b) | — | T-90, viernes, solo con todo en verde |
 
-Antes de programar MediaPipe leo `vision.d.ts` de la 1.2.3 en el CDN (no doy por buena la API que recuerdo). **Decidido por Josué:** los dos modelos se descargan de `storage.googleapis.com/mediapipe-models` y se guardan en `assets/mediapipe/` (`face_landmarker.task` 3,76 MB y `hand_landmarker.task` 7,82 MB; el repo crece 11,6 MB). `tools/descargar_modelos.ps1` y `.sh` dejan el paso reproducible.
+Antes de programar MediaPipe leo `vision.d.ts` de la 1.2.3 en el CDN (no doy por buena la API que recuerdo). **Decidido por el coordinador:** los dos modelos se descargan de `storage.googleapis.com/mediapipe-models` y se guardan en `assets/mediapipe/` (`face_landmarker.task` 3,76 MB y `hand_landmarker.task` 7,82 MB; el repo crece 11,6 MB). `tools/descargar_modelos.ps1` y `.sh` dejan el paso reproducible.
 
 ## 10. Riesgos técnicos y cómo se verifican
 
@@ -237,7 +237,7 @@ Antes de programar MediaPipe leo `vision.d.ts` de la 1.2.3 en el CDN (no doy por
 
 ## 12. Ejecución de hoy (Fase B)
 
-Orden **aprobado por Josué** (cambia el de CC-F-01: Clasificación sube al tercer lugar): **PR-1** plan + contrato → **PR-2** núcleo → **PR-3** Clasificación → **PR-4** `js/lib` + Workers → **PR-5** núcleo de accesibilidad. Total estimado ≈ 9 h de agente.
+Orden **aprobado por el coordinador** (cambia el de CC-F-01: Clasificación sube al tercer lugar): **PR-1** plan + contrato → **PR-2** núcleo → **PR-3** Clasificación → **PR-4** `js/lib` + Workers → **PR-5** núcleo de accesibilidad. Total estimado ≈ 9 h de agente.
 
 Por bloque: rama `cc/T-xx-…` → commits `feat(...): … [R-…] [T-…]` → `node --test "tests/unit/*.test.mjs"` + protocolo de humo + SHA-256 de `data/` → PR → merge → comprobar Pages → HANDOFF, tablero y bitácora → 📨 a CX si le afecta.
 

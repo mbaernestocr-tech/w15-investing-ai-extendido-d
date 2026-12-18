@@ -25,7 +25,7 @@ Claude Code (Opus 5.5) planificó y ejecutó, por bloques y con un PR cada uno, 
 
 ## Qué decidió y revisó el equipo (personas)
 
-- **Josué (coordinación):** aprobó el plan de la versión final y tomó las decisiones de D-27:
+- **el coordinador (coordinación):** aprobó el plan de la versión final y tomó las decisiones de D-27:
   - no hacer pruebas con personas, y declararlo;
   - cumplir la G.5.4: no secuestrar atajos del navegador;
   - que la IA genere todos los entregables menos el video.

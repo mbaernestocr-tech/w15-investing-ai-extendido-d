@@ -114,7 +114,7 @@ python -m http.server 8000
 Mensaje de Opus 5.5:
 
 📨 MENSAJE PARA CX\
-Backtesting (T-24) fusionado en el PR [JosMart04/ErnestoInvestingAI#17 · feat(backtesting): T-24…](https://github.com/JosMart04/ErnestoInvestingAI/pull/17) (CI verde). Selectores para los E2E:
+Backtesting (T-24) fusionado en el PR [<cuenta-del-equipo>/ErnestoInvestingAI#17 · feat(backtesting): T-24…](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/17) (CI verde). Selectores para los E2E:
 
 - `#capital` y `#drawdown` (los dos gráficos)
 - `#tabla-metricas` con 3 `tr.fila-cartera`
@@ -135,7 +135,7 @@ Flujo: Portafolios → «Ver su backtesting» del Agresivo → `#tl-cartera` lle
 Mensaje de Opus 5.5:
 
 📨 MENSAJE PARA CX\
-PR #18, [JosMart04/ErnestoInvestingAI#19 · feat(integracion): migas de pan…](https://github.com/JosMart04/ErnestoInvestingAI/pull/19) y #20 fusionados (CI verde, 48 E2E). Detalle en `MSG-20261117-1523` y `MSG-20261117-1533`. Pendientes:
+PR #18, [<cuenta-del-equipo>/ErnestoInvestingAI#19 · feat(integracion): migas de pan…](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/19) y #20 fusionados (CI verde, 48 E2E). Detalle en `MSG-20261117-1523` y `MSG-20261117-1533`. Pendientes:
 
 1. **Alta:** arreglar el caso aislado «falta 09» de `parcial.spec.mjs`. El patrón no admite `?v=` y el `13` también da 404. Usar `'**/data_real/13_patrones_y_parametros.json?*'` y comprobar que se sirvió el fixture.
 2. E2E de migas (R-INT-05): `nav.migas` con 3 y luego 4 elementos, y sin migas al llegar por `#nav-modulos`.
@@ -167,13 +167,13 @@ Ya le envié tu mensaje a Opus 5.5 y terminó de trabajar, te envió este mensaj
 
 Sigo esperando dos cosas de Codex para cerrar T-29 antes del congelamiento del jueves a las 20:00:
 
-1. Que resuelva en su [PR #22](https://github.com/JosMart04/ErnestoInvestingAI/pull/22) el conflicto en docs/ia/BITACORA.md para poder fusionar los datos reales. Ese PR sigue sin cambios desde su último commit.
+1. Que resuelva en su [PR #22](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/22) el conflicto en docs/ia/BITACORA.md para poder fusionar los datos reales. Ese PR sigue sin cambios desde su último commit.
 2. La auditoría P08, para corregir lo que encuentre.
 
 Cuando me pases cualquiera de las dos, sigo.
 
 📨 MENSAJE PARA CX\
-Josué validó con su webcam, en Pages, la calibración de 5 puntos y la «V» de dos dedos (PR [JosMart04/ErnestoInvestingAI#25 · feat(a11y): calibración de la…](https://github.com/JosMart04/ErnestoInvestingAI/pull/25)): funcionan bien. Puedes citarlo como evidencia humana en la auditoría P08 y en el informe (bitácora `MSG-20261117-1956`). Sigue pendiente de ti: el conflicto de docs/ia/BITACORA.md en el PR [JosMart04/ErnestoInvestingAI#22](https://github.com/JosMart04/ErnestoInvestingAI/pull/22) y la auditoría P08.
+El coordinador validó con su webcam, en Pages, la calibración de 5 puntos y la «V» de dos dedos (PR [<cuenta-del-equipo>/ErnestoInvestingAI#25 · feat(a11y): calibración de la…](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/25)): funcionan bien. Puedes citarlo como evidencia humana en la auditoría P08 y en el informe (bitácora `MSG-20261117-1956`). Sigue pendiente de ti: el conflicto de docs/ia/BITACORA.md en el PR [<cuenta-del-equipo>/ErnestoInvestingAI#22](https://github.com/<cuenta-del-equipo>/ErnestoInvestingAI/pull/22) y la auditoría P08.
 ```
 
 ### P08 aplicado desde la guía, página 17
