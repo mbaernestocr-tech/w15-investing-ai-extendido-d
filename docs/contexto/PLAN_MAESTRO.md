@@ -7,7 +7,7 @@ author: "Equipo de desarrollo original · FISI-UNMSM · preparado con Claude Opu
 # PLAN MAESTRO — EquipoA_ErnestoInvestingAI
 
 **Documento de contexto común para Claude Code (Fable 5.2 → Opus 5.5) y Codex (GPT-6 Astra).**
-Versión 1.0 · lunes 16-nov-2026, 13:00 (Lima, UTC−5) · Autor: Claude Opus 5.5 (chat) para Josué Martines Cancho (J0sM4rt).
+Versión 1.0 · lunes 16-nov-2026, 13:00 (Lima, UTC−5) · Autor: Claude Opus 5.5 (chat) para el coordinador del equipo.
 
 > **Cómo leer esto (para las IAs).** Lean el documento completo antes de escribir código. El orden de autoridad es:
 > **(1)** la guía del profesor (`26.11.13.SpecTrabajoGrupal_W12.v2_..._Ernesto_Investing_AI.pdf`) →
@@ -76,7 +76,7 @@ La lista de integrantes se retiró de esta copia por privacidad; consta en el re
 | **D-05** | El código de los **mockups de Figma Make vive fuera del repositorio y nunca se commitea**. Solo el ZIP que se descarga desde Figma Make se descomprime **sin editar** en `figma-src/` (lo exige la guía). |
 | **D-06** | Los mockups de Figma Make los escribe **OP** (Opus 5.5 en el chat) con la estructura de proyecto que acepta Figma Make y los importa con el conector de Figma (`send_code_to_figma`): **la primera importación no gasta créditos**. |
 | **D-07** | Accesibilidad para el viernes: **(a)** lector de pantalla + sonificación + resumen hablado; **(c)** puntero con cabeza/mirada + clic por parpadeo o permanencia (MediaPipe); **(d)** gestos de mano (MediaPipe); **(e)** barrido con un solo interruptor; **(f)** preferencias visuales. **(b) comandos de voz va en la última fase** (viernes, solo si todo lo anterior está verde; si no, Semana 15). |
-| **D-08** | Repositorio **público**: `github.com/JosMart04/EquipoA_ErnestoInvestingAI` (sin «S13», porque sigue en la Semana 15). GitHub Pages desde `main` / raíz → `https://josmart04.github.io/EquipoA_ErnestoInvestingAI/`. **No es fork**: se copia el contenido del repo base. |
+| **D-08** | Repositorio **público**: `github.com/<cuenta-del-equipo>/EquipoA_ErnestoInvestingAI` (sin «S13», porque sigue en la Semana 15). GitHub Pages desde `main` / raíz → `https://<cuenta-del-equipo>.github.io/EquipoA_ErnestoInvestingAI/`. **No es fork**: se copia el contenido del repo base. |
 | **D-09** | Los archivos entregables sí siguen el patrón de la guía: `S13_Informe.pdf`, etc. (el nombre del repo es decisión del equipo). |
 | **D-10** | Todos los integrantes reciben tareas de **prueba** (Anexo A), aunque CC y CX también prueban automáticamente. |
 | **D-11** | El **video** es opcional (no es requisito): lo produce CX al final de la semana con voces y música de ElevenLabs, si hay tiempo. |
@@ -967,13 +967,13 @@ python -m http.server 8000      # abrir http://127.0.0.1:8000
 
 ## 12.1 Hallazgos que condicionan el método
 
-- La cuenta de Figma del coordinador (`josuemart`) es **plan Starter con asiento View**. Implicaciones:
+- La cuenta de Figma del coordinador es **plan Starter con asiento View**. Implicaciones:
   - Figma Make se puede usar, con **500 créditos al mes y un tope de 150 al día**.
   - **No se puede publicar** un sitio de Make (requiere un plan de pago con asiento Full).
   - Las herramientas de **lectura** del servidor MCP de Figma tienen un límite de **20 llamadas al mes**. Las de escritura (crear archivo, importar código) no cuentan.
 - El servidor MCP de Figma permite **importar un proyecto local a un archivo de Make** (`send_code_to_figma`). **La primera importación no gasta créditos**; los prompts posteriores dentro de Make sí.
 - **Archivo ya creado:** «EquipoA_ErnestoInvestingAI — Mockups (Figma Make)» → `https://www.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO`.
-- **Opcional (acción de Josué):** solicitar **Figma Education** con el correo UNMSM, que da un plan Professional gratis a estudiantes verificados. Permitiría publicar y daría más créditos. **No bloquea:** la guía pide un «enlace de solo lectura» del archivo, no un sitio publicado.
+- **Opcional (acción del coordinador):** solicitar **Figma Education** con el correo UNMSM, que da un plan Professional gratis a estudiantes verificados. Permitiría publicar y daría más créditos. **No bloquea:** la guía pide un «enlace de solo lectura» del archivo, no un sitio publicado.
 
 ## 12.2 Procedimiento
 
@@ -988,9 +988,9 @@ python -m http.server 8000      # abrir http://127.0.0.1:8000
    - El Centro de accesibilidad y el HUD de cámara.
    - Una «Galería de pantallas» inicial que enlaza todo.
    - **Prototipo navegable:** la barra superior conecta los 9 módulos (R-FLU-01).
-3. **Subida:** el entorno de OP no alcanza `figma.com`. La subida del archivo comprimido se hace **desde la computadora de Josué**, con el puente del escritorio de Claude o con un comando que OP le entrega. Luego OP completa la importación con `send_code_to_figma`.
-4. **Josué** abre el archivo, comprueba la vista previa y comparte con «Cualquiera con el enlace: puede ver» (si el plan Starter no lo permite, invita como lector al correo del profesor).
-5. **Josué** usa «Download code» en Make y descomprime el ZIP **sin editar** en `figma-src/`. Commit: `chore(figma): agrega export de Figma Make sin editar`.
+3. **Subida:** el entorno de OP no alcanza `figma.com`. La subida del archivo comprimido se hace **desde la computadora del coordinador**, con el puente del escritorio de Claude o con un comando que OP le entrega. Luego OP completa la importación con `send_code_to_figma`.
+4. **Coordinador** abre el archivo, comprueba la vista previa y comparte con «Cualquiera con el enlace: puede ver» (si el plan Starter no lo permite, invita como lector al correo del profesor).
+5. **Coordinador** usa «Download code» en Make y descomprime el ZIP **sin editar** en `figma-src/`. Commit: `chore(figma): agrega export de Figma Make sin editar`.
 6. OP sube capturas a `docs/capturas/figma/` para el informe y para la pasada de conformidad visual de CC (CC **no** gasta llamadas de lectura del MCP de Figma).
 7. **`PROMPTS_USADOS.md`** declara con honestidad que el prompt P01 se usó como **especificación** para escribir el código de los mockups (Claude Opus 5.5). Ese código se importó a Figma Make **sin generación de la IA de Make** (0 créditos). Si después se hace algún ajuste con prompts de Make, se copian literales.
 
@@ -1002,7 +1002,7 @@ python -m http.server 8000      # abrir http://127.0.0.1:8000
 
 | Frente | Responsable | Entregable |
 |---|---|---|
-| F0 · Preparación del repo | Josué (con la sección 15.1) | Repo, Pages, `docs/contexto/`, `CLAUDE.md`, `AGENTS.md`, `docs/ia/` |
+| F0 · Preparación del repo | Coordinador (con la sección 15.1) | Repo, Pages, `docs/contexto/`, `CLAUDE.md`, `AGENTS.md`, `docs/ia/` |
 | F1 · Plan de implementación | CC-F (modo Plan) | `docs/plan/PLAN_IMPLEMENTACION.md` + `docs/CONTRATO_DATOS.md` |
 | F2 · Núcleo del sitio | CC-F → CC-O | `js/common.js`, `css/styles.css`, i18n, modo, estado, componentes |
 | F3 · Algoritmos JS | CC-F → CC-O | `js/lib/*`, `js/workers/*`, `tests/unit/*` |
@@ -1012,7 +1012,7 @@ python -m http.server 8000      # abrir http://127.0.0.1:8000
 | F7 · Pruebas E2E, a11y y datos + CI | **CX** | `tests/e2e`, `tests/a11y`, `tests/datos`, `qa.yml` |
 | F8 · Auditoría P08 independiente | **CX** | `docs/informe/auditoria_P08.md` |
 | F9 · Documentación e informe | **CX** | `README.md`, `PROMPTS_USADOS.md`, `docs/informe/S13_Informe.pdf`, `docs/guia-usuario/` |
-| F10 · Figma Make | **OP** + Josué | Archivo de Make, enlace y `figma-src/` |
+| F10 · Figma Make | **OP** + Coordinador | Archivo de Make, enlace y `figma-src/` |
 | F11 · Pruebas humanas | HUM | Issues (Anexo A) |
 | F12 · Video (opcional) | **CX** | Video con voces y música de ElevenLabs (fuera del repo; enlace en el README) |
 
@@ -1029,18 +1029,18 @@ python -m http.server 8000      # abrir http://127.0.0.1:8000
 | `docs/ia/BITACORA.md` | Todos | **Solo agregar al final** (nunca editar lo ajeno) |
 | `docs/ia/TABLERO.md` | Todos | Cada uno edita **solo sus filas** |
 | `docs/ia/prompts/CC.md`, `CX.md`, `OP.md` | Cada uno el suyo | CX los compila en `PROMPTS_USADOS.md` el jueves |
-| `docs/contexto/`, `CLAUDE.md`, `AGENTS.md` | Josué / OP | Los agentes proponen cambios por mensaje |
-| `figma-src/` | Josué | Nadie lo edita |
+| `docs/contexto/`, `CLAUDE.md`, `AGENTS.md` | Coordinador / OP | Los agentes proponen cambios por mensaje |
+| `figma-src/` | Coordinador | Nadie lo edita |
 | `data/` | **Nadie** | Intocable (D-13) |
 
 ---
 
 # 14. Cronograma (hora de Lima) y orden de recorte
 
-| Día | CC (Fable hoy → Opus desde el martes) | CX (Astra) | OP / Josué / HUM |
+| Día | CC (Fable hoy → Opus desde el martes) | CX (Astra) | OP / Coordinador / HUM |
 |---|---|---|---|
-| **Lun 16** | 14:00 **modo Plan** → `PLAN_IMPLEMENTACION.md` (aprobación de Josué) → ejecutar por prioridad: **(1)** núcleo `common.js`/`styles.css` (modo, capa de datos, estado, i18n, cabecera y menú móvil, avisos, ficha IA, tabla ordenable, contenedor de gráfico); **(2)** `CONTRATO_DATOS.md`; **(3)** `js/lib` + Workers + pruebas unitarias; **(4)** bus de entrada, puntero, cámara, cabeza-mirada y manos (versión funcional); **(5)** Clasificación completa como **módulo de referencia**. Actualiza `HANDOFF.md` al terminar cada bloque | Pipeline v0: descarga, `mercado.py` (01, 02, 03, 04, 10, 11, 12, 13, precios, cierres), `validar_contrato.py` (ambos modos), workflow y primera ejecución manual; luego clasificadores ML | Josué: F0 (13:30). OP: mockups de Figma Make e importación (tarde y noche) |
-| **Mar 17** | CC-O lee `HANDOFF.md` → Regresión y Optimizador (profesor), heredados ampliados (Dashboard con rango, alertas, Trading con validación y portafolio aplicado, Leaderboard), textos i18n | DL (7) + `06`, `07`, `08`, `09` reales; workflow en verde; fixtures para las pruebas JS; empieza el esqueleto de Playwright | Josué: `figma-src/`, enlace de Figma, Pages activo |
+| **Lun 16** | 14:00 **modo Plan** → `PLAN_IMPLEMENTACION.md` (aprobación del coordinador) → ejecutar por prioridad: **(1)** núcleo `common.js`/`styles.css` (modo, capa de datos, estado, i18n, cabecera y menú móvil, avisos, ficha IA, tabla ordenable, contenedor de gráfico); **(2)** `CONTRATO_DATOS.md`; **(3)** `js/lib` + Workers + pruebas unitarias; **(4)** bus de entrada, puntero, cámara, cabeza-mirada y manos (versión funcional); **(5)** Clasificación completa como **módulo de referencia**. Actualiza `HANDOFF.md` al terminar cada bloque | Pipeline v0: descarga, `mercado.py` (01, 02, 03, 04, 10, 11, 12, 13, precios, cierres), `validar_contrato.py` (ambos modos), workflow y primera ejecución manual; luego clasificadores ML | Coordinador: F0 (13:30). OP: mockups de Figma Make e importación (tarde y noche) |
+| **Mar 17** | CC-O lee `HANDOFF.md` → Regresión y Optimizador (profesor), heredados ampliados (Dashboard con rango, alertas, Trading con validación y portafolio aplicado, Leaderboard), textos i18n | DL (7) + `06`, `07`, `08`, `09` reales; workflow en verde; fixtures para las pruebas JS; empieza el esqueleto de Playwright | Coordinador: `figma-src/`, enlace de Figma, Pages activo |
 | **Mié 18** | Portafolios y Backtesting (profesor) → **integración P07 completa** (los 9 módulos) → Modo real conectado en todos → recálculo en Workers → accesibilidad (a), (e), (f) | Suite E2E + axe + `qa.yml`; primer informe de pruebas y issues; cortes históricos (job del domingo, adelantado a mano) | HUM: primera ronda de pruebas (noche) sobre Pages |
 | **Jue 19** | Accesibilidad (c) y (d) completas; correcciones de QA; pasada de conformidad con Figma. **20:00 congelamiento de funciones** | **Auditoría P08**, README, `PROMPTS_USADOS.md`, borrador del informe con capturas (claro, oscuro, 390 px, ambos modos), guía de accesibilidad | HUM: ronda completa por rol |
 | **Vie 20** | 08:00–12:00 correcciones; **(b) voz** solo si todo está en verde | Informe final PDF (8–12 págs.); video (opcional) | 14:00 verificación final (sección 17) · **16:00 entrega** · 18:00 límite |
@@ -1059,7 +1059,7 @@ python -m http.server 8000      # abrir http://127.0.0.1:8000
 
 # 15. Protocolo de comunicación entre IAs y flujo de Git
 
-## 15.1 Preparación del repositorio (Josué, lunes 13:30, PowerShell)
+## 15.1 Preparación del repositorio (Coordinador, lunes 13:30, PowerShell)
 
 ```powershell
 # 0) Requisitos: git, gh (con sesión iniciada), Python 3.12, Node 22.
@@ -1074,9 +1074,9 @@ git config core.autocrlf false
 #    y copiar la guía del profesor a docs\contexto\GUIA_PROFESOR_S13.pdf
 git add -A
 git commit -m "chore: base S13 del profesor (CC BY 4.0) + contexto del plan maestro"
-gh repo create JosMart04/EquipoA_ErnestoInvestingAI --public --source . --remote origin --push `
+gh repo create <cuenta-del-equipo>/EquipoA_ErnestoInvestingAI --public --source . --remote origin --push `
   --description "Ernesto Investing AI - Equipo A - IHC 2026-II (FISI-UNMSM)"
-gh api -X POST repos/JosMart04/EquipoA_ErnestoInvestingAI/pages -f "source[branch]=main" -f "source[path]=/"
+gh api -X POST repos/<cuenta-del-equipo>/EquipoA_ErnestoInvestingAI/pages -f "source[branch]=main" -f "source[path]=/"
 ```
 
 Comprobar que los datos del profesor quedaron idénticos: `Get-FileHash data\*.json -Algorithm SHA256` debe coincidir con el Anexo B.3.
@@ -1096,14 +1096,14 @@ Comprobar que los datos del profesor quedaron idénticos: `Get-FileHash data\*.j
 | `BITACORA.md` | Mensajes entre IAs, solo agregar, en orden cronológico |
 | `DECISIONES.md` | D-01…D-15 de este plan + nuevas (D-16…), con fecha y autor |
 | `HANDOFF.md` | Estado para quien retome: hecho, en curso, siguiente paso exacto, trampas conocidas. **Fable lo actualiza al terminar cada bloque**, porque hoy se acaba su disponibilidad |
-| `prompts/CC.md`, `CX.md`, `OP.md` | Cada IA copia aquí **literal** cada prompt que recibe de Josué (fecha, herramienta, modelo) |
+| `prompts/CC.md`, `CX.md`, `OP.md` | Cada IA copia aquí **literal** cada prompt que recibe del coordinador (fecha, herramienta, modelo) |
 
 ## 15.4 Formato de mensaje
 
 Cada IA, **al terminar cada bloque de trabajo**, hace dos cosas:
 
 1. agrega el mensaje al final de `docs/ia/BITACORA.md` y lo incluye en su commit;
-2. lo imprime en el chat dentro de un bloque `📨 MENSAJE PARA <CC|CX|OP|JOSUÉ>`, para que Josué lo copie y pegue a la otra IA.
+2. lo imprime en el chat dentro de un bloque `📨 MENSAJE PARA <CC|CX|OP|COORDINADOR>`, para que el coordinador lo copie y pegue a la otra IA.
 
 ```markdown
 ### MSG-20261116-1730 · CX → CC · ENTREGA
@@ -1126,7 +1126,7 @@ Cada IA, **al terminar cada bloque de trabajo**, hace dos cosas:
 
 Nadie rompe el contrato sin `ACK`.
 
-**Bloqueos:** si una IA queda bloqueada más de 30 minutos por algo de la otra, manda `BLOQUEO` a Josué y sigue con otra tarea del tablero.
+**Bloqueos:** si una IA queda bloqueada más de 30 minutos por algo de la otra, manda `BLOQUEO` al coordinador y sigue con otra tarea del tablero.
 
 ---
 
@@ -1193,23 +1193,23 @@ Nadie rompe el contrato sin `ACK`.
 
 # 18. Anexos
 
-## Anexo A · Pruebas humanas (Josué puede reasignar)
+## Anexo A · Pruebas humanas (el coordinador puede reasignar)
 
 Cada persona prueba sobre la URL de Pages a partir del miércoles por la noche y reporta en GitHub Issues con la plantilla `hallazgo-prueba` (pasos, resultado esperado, resultado obtenido, captura, navegador y dispositivo, severidad).
 
 | Integrante | Rol de prueba |
 |---|---|
-| Martines Cancho, Josue | Coordinación, integración, verificación final y entrega |
-| Arboleda Sanchez, Ericka Sofia | Lector de pantalla **NVDA** (Chrome/Firefox) y **Narrador** (Edge) en Windows |
-| Cabrejos Palomino, Christian Daniel | **Android** a 390 px y **TalkBack** |
-| Ccoicca Fernandez, Adrian | Control con **cabeza/mirada** (distintas luces, con y sin lentes, dos webcams) |
-| Cerna Sifuentes, Augusto Nicolás | **Gestos de mano** (pellizco, palma, deslizar) |
-| Grijalva De La Cruz, Rony Smith | Solo **teclado** y **barrido con un interruptor** |
-| Postigo Vega, Diana Carolina | Revisión del **informe**, capturas y carátula |
-| Siesquen Torres, Katherine Lizbeth | **EN-US** y formatos `Intl`; lenguaje llano de los textos |
-| Tecsi Alanoca, Jean Carlo | **Veracidad del Modo profesor**: cifras de pantalla contra los JSON (Anexo C de la guía) |
-| Tonconi Isidro, Maria Sunori | **iOS/Safari**; contraste y **daltonismo** (simulación en Chrome DevTools) |
-| Villegas Niño, Marco Antonio | **Figma vs. sitio** (conformidad visual) y revisión del guion del video |
+| Coordinación | Coordinación, integración, verificación final y entrega |
+| Persona 2 | Lector de pantalla **NVDA** (Chrome/Firefox) y **Narrador** (Edge) en Windows |
+| Persona 3 | **Android** a 390 px y **TalkBack** |
+| Persona 4 | Control con **cabeza/mirada** (distintas luces, con y sin lentes, dos webcams) |
+| Persona 5 | **Gestos de mano** (pellizco, palma, deslizar) |
+| Persona 6 | Solo **teclado** y **barrido con un interruptor** |
+| Persona 7 | Revisión del **informe**, capturas y carátula |
+| Persona 8 | **EN-US** y formatos `Intl`; lenguaje llano de los textos |
+| Persona 9 | **Veracidad del Modo profesor**: cifras de pantalla contra los JSON (Anexo C de la guía) |
+| Persona 10 | **iOS/Safari**; contraste y **daltonismo** (simulación en Chrome DevTools) |
+| Persona 11 | **Figma vs. sitio** (conformidad visual) y revisión del guion del video |
 
 ## Anexo B · Referencias técnicas
 
@@ -1219,8 +1219,8 @@ Cada persona prueba sobre la URL de Pages a partir del miércoles por la noche y
 
 - Repo base: `https://github.com/mbaernestocr-tech/ernesto-investing-ai-base-s13` (commit `e9d711e`).
 - Versión en línea del profesor: `https://mbaernestocr-tech.github.io/ernesto-investing-ai-base-s13/`.
-- Repo del equipo: `https://github.com/JosMart04/EquipoA_ErnestoInvestingAI`.
-- Pages: `https://josmart04.github.io/EquipoA_ErnestoInvestingAI/`.
+- Repo del equipo: `https://github.com/<cuenta-del-equipo>/EquipoA_ErnestoInvestingAI`.
+- Pages: `https://<cuenta-del-equipo>.github.io/EquipoA_ErnestoInvestingAI/`.
 - Figma Make: `https://www.figma.com/make/BWA9B3JoRbAWZiVoPSyoBO`.
 - Modelos de MediaPipe:
   - `https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task`
